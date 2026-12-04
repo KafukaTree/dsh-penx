@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -34,10 +36,16 @@ jobs:
       - name: Build and verify the source
         working-directory: ${{ runner.temp }}/PenX public source
         run: npm --prefix dsh-plugin test
-      - name: Provision independent Chromium on Linux
+      - name: Select the sandbox-enabled Chrome on Ubuntu
         if: runner.os == 'Linux'
-        working-directory: ${{ runner.temp }}/PenX public source/dsh-plugin
-        run: npm exec --no -- playwright-core install --with-deps chromium
+        run: |
+          # The runner's Chrome is installed in the system AppArmor profile path.
+          # Chrome downloaded into the Playwright cache is not covered by that profile.
+          $chrome = '/opt/google/chrome/chrome'
+          if (!(Test-Path -LiteralPath $chrome -PathType Leaf)) { throw 'Expected the runner to include system Google Chrome' }
+          & $chrome --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "PENX_CHROME_PATH=$chrome" >> $env:GITHUB_ENV
       - name: Provision independent Chromium on Windows and macOS
         if: runner.os != 'Linux'
         working-directory: ${{ runner.temp }}/PenX public source/dsh-plugin
@@ -50,6 +58,30 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $package = Get-ChildItem -LiteralPath $output -File -Filter 'dsh-penx-*.tgz'
           if (@($package).Count -ne 1) { throw 'Expected exactly one release tarball' }
+          node dsh-plugin/scripts/package-test.mjs --archive-only "$($package.FullName)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node dsh-plugin/scripts/public-smoke.mjs "$($package.FullName)"
+      - name: Download the official release attachment
+        if: github.event_name == 'release'
+        working-directory: ${{ runner.temp }}/PenX public source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          $version = node -p 'require("./dsh-plugin/package.json").version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($env:RELEASE_TAG -notin @($version, "v$version")) { throw 'Release tag does not match source version' }
+          $output = Join-Path $env:RUNNER_TEMP 'PenX published release'
+          New-Item -ItemType Directory -Path $output | Out-Null
+          gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --pattern "dsh-penx-$version.tgz" --dir "$output"
+      - name: Exercise the published install attachment
+        if: github.event_name == 'release'
+        working-directory: ${{ runner.temp }}/PenX public source
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP 'PenX published release'
+          $package = Get-ChildItem -LiteralPath $output -File -Filter 'dsh-penx-*.tgz'
+          if (@($package).Count -ne 1) { throw 'Expected exactly one downloaded release tarball' }
+          Get-FileHash -Algorithm SHA256 -LiteralPath "$($package.FullName)"
           node dsh-plugin/scripts/package-test.mjs --archive-only "$($package.FullName)"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node dsh-plugin/scripts/public-smoke.mjs "$($package.FullName)"

@@ -15,7 +15,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const out = mkdtempSync(join(tmpdir(), 'penx-unit-'))
+// Windows runners can expose TEMP by its DOS short name. Start from the
+// canonical directory so test expectations match the path returned by PenX.
+const out = mkdtempSync(join(realpathSync.native(tmpdir()), 'penx-unit-'))
 
 async function load(entry, file) {
   await build({
@@ -329,7 +331,7 @@ try {
   await check('canonicalPath returns the real path of an existing file', async () => {
     const file = join(out, 'sample.pen')
     writeFileSync(file, '{}')
-    assert.equal(shared.canonicalPath(file), realpathSync(file))
+    assert.equal(shared.canonicalPath(file), realpathSync.native(file))
   })
 
   const read = await load('src/mcp-read.ts', 'read.mjs')

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { once } from 'node:events'
 import { createServer } from 'node:http'
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -14,7 +14,7 @@ import { npmCli } from './stage-dependencies.mjs'
 if (process.argv.length !== 3) throw new Error('usage: node dsh-plugin/scripts/public-smoke.mjs <dsh-penx.tgz>')
 const archive = await realpath(resolve(process.argv[2]))
 assert.match(archive, /\.tgz$/u)
-const scratch = await mkdtemp(join(await realpath(tmpdir()), 'penx-public-smoke-'))
+const scratch = await mkdtemp(join(realpathSync.native(tmpdir()), 'penx-public-smoke-'))
 const cwd = join(scratch, 'Clean install with spaces')
 const home = join(scratch, 'home')
 const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => /^(PATH|COMSPEC|SYSTEMROOT|WINDIR|SYSTEMDRIVE|PATHEXT|LANG|LC_ALL|TMP|TEMP|TMPDIR|PROGRAMFILES(?:\(X86\))?|PROGRAMW6432)$/iu.test(key)))
@@ -56,7 +56,7 @@ try {
   const launcher = join(installed, 'scripts', 'penx-launcher.mjs')
   const cli = (...args) => run(process.execPath, [launcher, ...args])
   assert.match(await npm('exec', '--offline', '--no', '--', 'dsh-penx', '--help'), /import-page-state/u)
-  assert.equal(await cli('runtime-path'), join(installed, 'runtime'))
+  assert.equal(realpathSync.native(await cli('runtime-path')), realpathSync.native(join(installed, 'runtime')))
 
   const { chromium } = createRequire(launcher)('playwright-core')
   const browser = process.env.PENX_CHROME_PATH || process.env.PENX_IMPORT_CHROME || chromium.executablePath()
@@ -65,8 +65,20 @@ try {
 
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
+  const url = `http://127.0.0.1:${server.address().port}/fixture`
+  // Fail with the actual browser launch log if the runner's sandbox or browser is misconfigured.
+  if (env.PENX_CHROME_PATH) {
+    const preflight = await chromium.launch({ executablePath: env.PENX_CHROME_PATH, chromiumSandbox: true, headless: true, timeout: 20_000 })
+    try {
+      const page = await preflight.newPage()
+      const response = await page.goto(url, { timeout: 10_000 })
+      assert.equal(response?.status(), 200, 'sandboxed Chromium can reach the loopback test server')
+    } finally {
+      await preflight.close()
+    }
+  }
   const board = join(cwd, 'Imported editable board.pen')
-  const result = JSON.parse(await cli('import-page-state', '--url', `http://127.0.0.1:${server.address().port}/fixture`,
+  const result = JSON.parse(await cli('import-page-state', '--url', url,
     '--out', board, '--selector', 'main', '--viewport', '480x320', '--wait', '0', '--expected-text', text))
   assert.equal(result.status, 'verified', JSON.stringify(result))
   assert.equal(result.verification.converter, 'portable-dom')

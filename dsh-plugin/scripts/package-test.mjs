@@ -22,7 +22,7 @@ if (positionals.length !== 1 || ((options['archive-only'] || options['offline-sm
 }
 const archive = realpathSync(resolve(positionals[0]))
 const previous = options.previous && realpathSync(resolve(options.previous))
-const scratch = mkdtempSync(join(realpathSync(tmpdir()), 'dsh-penx-install-test-'))
+const scratch = mkdtempSync(join(realpathSync.native(tmpdir()), 'dsh-penx-install-test-'))
 const cwd = join(scratch, 'work outside checkout')
 const home = join(scratch, 'home')
 const documentsDirectory = join(scratch, 'documents')
