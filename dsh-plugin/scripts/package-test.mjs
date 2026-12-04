@@ -11,7 +11,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { parseArgs, promisify } from 'node:util'
 import { displayFiles, packRelease } from './pack-release.mjs'
 import { runtimeAdditions, runtimeFiles } from './runtime-files.mjs'
-import { productionPackages, runNpm } from './stage-dependencies.mjs'
+import { npmCli, productionPackages, runNpm } from './stage-dependencies.mjs'
 
 const { values: options, positionals } = parseArgs({
   allowPositionals: true,
@@ -69,14 +69,29 @@ function run(command, args, { allowFailure = false, timeout = 120_000, environme
   return result
 }
 
-function readManifest(file) {
-  const manifest = JSON.parse(run('tar', ['-xOf', file, 'package/package.json']).stdout)
+// Inspect paths with npm's own UTF-8 tar reader. Windows system tar can reject
+// Chinese entry names even when npm installs the complete archive successfully.
+async function readArchive(file) {
+  const { list } = createRequire(npmCli())('tar')
+  const files = []
+  const text = new Map()
+  await list({ file, strict: true, onentry(entry) {
+    const name = entry.path
+    files.push(name)
+    if (!['package/package.json', 'package/README.md', 'package/cordis.patch.yml'].includes(name) &&
+        !(name.startsWith('package/lib/') && name.endsWith('.map'))) return
+    const chunks = []
+    entry.on('data', chunk => chunks.push(chunk))
+    entry.on('end', () => text.set(name, Buffer.concat(chunks).toString('utf8')))
+  } })
+  const manifest = JSON.parse(text.get('package/package.json'))
   assert.equal(manifest.name, 'dsh-penx')
-  return manifest
+  return { files, text, manifest }
 }
 
-function checkArchive() {
-  const listed = run('tar', ['-tzf', archive]).stdout.trim().split(/\r?\n/u).sort()
+async function checkArchive() {
+  const { files, text, manifest } = await readArchive(archive)
+  const listed = files.sort()
   const expected = [
     'LICENSE', 'README.md', 'THIRD_PARTY.md', 'cordis.patch.yml', 'package.json',
     ...displayFiles,
@@ -92,7 +107,7 @@ function checkArchive() {
   for (const file of library.filter(file => file !== validators)) {
     assert.match(file, /^package\/lib\/(chunks\/)?[\w.-]+\.js(\.map)?$/u, `unexpected lib file ${file}`)
     if (file.endsWith('.map')) {
-      const map = JSON.parse(run('tar', ['-xOf', archive, file]).stdout)
+      const map = JSON.parse(text.get(file))
       assert.equal(map.sourceRoot, undefined)
       for (const source of map.sources) assert.match(source, /^(?:\.\.\/){1,2}(?:src|scripts|node_modules)\/[^:\\]+$/u)
     }
@@ -102,7 +117,6 @@ function checkArchive() {
     assert.ok(listed.includes(`package/lib/${entry}.js.map`), `archive is missing lib/${entry}.js.map`)
   }
   assert.ok(listed.every(file => !/\.pyc?$|requirements|\/venv\//u.test(file)), 'archive contains no Python inputs')
-  const manifest = readManifest(archive)
   assert.equal(manifest.license, 'MIT')
   assert.equal(manifest.scripts, undefined)
   assert.equal(manifest.devDependencies, undefined)
@@ -116,10 +130,10 @@ function checkArchive() {
   for (const pkg of ['@modelcontextprotocol/sdk', 'ajv', 'lucide-static', 'parse5', 'playwright-core']) {
     assert.ok(dependencyFiles.some(file => new RegExp(`^package/node_modules/${pkg}/(?:copying|licen[cs]e|notice)(?:\\.[^/]+)?$`, 'iu').test(file)), `${pkg} license is missing`)
   }
-  const readme = run('tar', ['-xOf', archive, 'package/README.md']).stdout
+  const readme = text.get('package/README.md')
   assert.ok(readme.includes(`dsh-penx-${manifest.version}.tgz`), 'install example names this release')
   assert.doesNotMatch(readme, /dsh-penx(?:-VERSION\.tgz|@VERSION)/u)
-  assert.match(run('tar', ['-xOf', archive, 'package/cordis.patch.yml']).stdout, /@deepseek-ai\/dsh-mcp-manager\/server[\s\S]*toolLoading: on-demand/)
+  assert.match(text.get('package/cordis.patch.yml'), /@deepseek-ai\/dsh-mcp-manager\/server[\s\S]*toolLoading: on-demand/)
   console.log(`Archive allowlist verified for ${manifest.name}@${manifest.version}`)
   return manifest
 }
@@ -332,7 +346,7 @@ async function checkInstallation(manifest) {
   const profile = 'penx-package-test'
   const dsh = options.dsh
   const original = previous || archive
-  const originalVersion = readManifest(original).version
+  const originalVersion = previous ? (await readArchive(previous)).manifest.version : manifest.version
   const profileDir = dsh ? join(env.DSH_HOME, 'profiles', profile) : cwd
   const installed = join(profileDir, 'node_modules/dsh-penx')
   const launcher = join(installed, 'scripts/penx-launcher.mjs')
@@ -434,7 +448,7 @@ async function checkInstallation(manifest) {
 }
 
 try {
-  const manifest = checkArchive()
+  const manifest = await checkArchive()
   if (!options['archive-only']) await checkColdGlobalInstall()
   if (!options['archive-only'] && !options['offline-smoke']) await checkInstallation(manifest)
 } finally {
