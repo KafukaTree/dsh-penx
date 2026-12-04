@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published release tag to download and exercise
+        type: string
+        required: false
   release:
     types: [published]
 
@@ -51,7 +56,7 @@ jobs:
         working-directory: ${{ runner.temp }}/PenX public source/dsh-plugin
         run: npm exec --no -- playwright-core install chromium
       - name: Pack and exercise the release tarball
-        if: github.event_name != 'release'
+        if: github.event_name != 'release' && inputs.release_tag == ''
         working-directory: ${{ runner.temp }}/PenX public source
         run: |
           $output = Join-Path $env:RUNNER_TEMP 'PenX release'
@@ -63,11 +68,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node dsh-plugin/scripts/public-smoke.mjs "$($package.FullName)"
       - name: Download the official release attachment
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.release_tag != ''
         working-directory: ${{ runner.temp }}/PenX public source
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
         run: |
           $version = node -p 'require("./dsh-plugin/package.json").version'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -76,7 +81,7 @@ jobs:
           New-Item -ItemType Directory -Path $output | Out-Null
           gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --pattern "dsh-penx-$version.tgz" --dir "$output"
       - name: Exercise the published install attachment
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.release_tag != ''
         working-directory: ${{ runner.temp }}/PenX public source
         run: |
           $output = Join-Path $env:RUNNER_TEMP 'PenX published release'
@@ -86,3 +91,21 @@ jobs:
           node dsh-plugin/scripts/package-test.mjs --archive-only "$($package.FullName)"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node dsh-plugin/scripts/public-smoke.mjs "$($package.FullName)"
+      - name: Diagnose a failed native Windows lock check
+        if: failure() && runner.os == 'Windows'
+        working-directory: ${{ runner.temp }}/PenX public source/dsh-plugin
+        run: |
+          @'
+          import { build } from 'esbuild'
+          import { join } from 'node:path'
+          import { pathToFileURL } from 'node:url'
+          const out = join(process.env.RUNNER_TEMP, 'penx-lock-diagnostic.mjs')
+          await build({ entryPoints: ['src/design-storage.ts'], bundle: true, platform: 'node', format: 'esm', outfile: out })
+          const { withStorageLock } = await import(pathToFileURL(out).href)
+          try {
+            await withStorageLock(async () => console.log('Private Windows storage lock opened'))
+          } catch (error) {
+            console.error(error.cause?.stderr?.trim() || error.cause?.message || error.message)
+            process.exitCode = 1
+          }
+          '@ | node --input-type=module

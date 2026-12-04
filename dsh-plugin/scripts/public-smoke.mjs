@@ -25,6 +25,14 @@ Object.assign(env, {
   npm_config_userconfig: join(home, 'user.npmrc'), npm_config_globalconfig: join(home, 'global.npmrc'),
   npm_config_cache: join(home, 'npm-cache'), npm_config_registry: 'https://registry.npmjs.org/',
 })
+// PenX keeps its cross-process Windows lock in the operating system's private
+// Local AppData directory. A temporary workspace is not a Windows user profile.
+// Keep the actual Windows identity while isolating npm, DSH and board data above.
+if (process.platform === 'win32') {
+  for (const key of ['USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'USERNAME', 'USERDOMAIN', 'ProgramData', 'PSModulePath']) {
+    if (process.env[key]) env[key] = process.env[key]
+  }
+}
 
 const exec = promisify(execFile)
 async function run(command, args, timeout = 90_000) {
