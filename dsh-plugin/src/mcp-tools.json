@@ -1,0 +1,1086 @@
+{
+  "instructions": "Load tools by phase with load_tools. Loaded definitions stay in this agent's requests. Start with inspect_design for a known board, then read_nodes for structure or find_nodes for a target. Load apply_batch and lint_design for edits. Add measure_frame to check layout or distances. For an attached selection, resolve_selection_reference first. Load capture, screenshot or export tools when their output is needed. Use list_boards(query=...) to locate a board, read_penx_skill() for the workflow sections or name='templates' with query to find a style. Follow nextOffset for more results.",
+  "tools": [
+    {
+      "name": "prepare_page_capture",
+      "description": "Create a capture kit to import a signed-in browser tab or a transient renderer state.\nInvoke the generated Chromium extension on the tab or run the renderer script in your development app. Pass the capture file to import_page_state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "directory": { "type": "string", "minLength": 1, "description": "Absolute path for the new capture kit." } },
+        "required": ["directory"], "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "list_page_states",
+      "description": "Find the registered app state or Electron window to capture before calling import_page_state.\nPass the returned state name or renderer target_id to that tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source_file": { "type": "string", "minLength": 1, "description": "Absolute .penx-source.json path registered by the app." },
+          "electron_endpoint": { "type": "string", "minLength": 1, "maxLength": 32, "description": "Explicit Electron DevTools HTTP origin on 127.0.0.1, localhost, or [::1] with a port." }
+        },
+        "oneOf": [{ "required": ["source_file"] }, { "required": ["electron_endpoint"] }], "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "import_page_state",
+      "description": "Turn a captured tab, registered state, Electron renderer or public URL into editable layers when using an existing UI as a reference.\nPass distinctive expected_text and check status, verification and warnings. Use the returned out path with open_board.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "capture_file": { "type": "string", "minLength": 1, "description": "Absolute path to the selected .penx-capture.json from a browser tab or app renderer." },
+          "source_file": { "type": "string", "minLength": 1, "description": "Absolute .penx-source.json path of a running, opted-in development app." },
+          "state": { "type": "string", "minLength": 1, "description": "Optional state returned by list_page_states. This asks the app to switch to that view before capturing it." },
+          "url": { "type": "string", "minLength": 1, "description": "HTTP or HTTPS address for a fresh anonymous load, including a local development server." },
+          "electron_endpoint": { "type": "string", "minLength": 1, "maxLength": 32, "description": "The same loopback DevTools HTTP origin used with list_page_states." },
+          "target_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$", "description": "Renderer window ID returned by list_page_states for this electron_endpoint." },
+          "selector": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "CSS selector for one visible element in url or the selected Electron window. Use expected_text from inside the selected region." },
+          "viewport": { "type": "string", "pattern": "^[1-9][0-9]{0,3}x[1-9][0-9]{0,3}$", "description": "Browser viewport for url, WIDTHxHEIGHT up to 8192 per dimension. Defaults to 1440x900." },
+          "wait": { "type": "integer", "minimum": 0, "maximum": 30000, "description": "Milliseconds to wait for the anonymous page to settle. Defaults to 800." },
+          "expected_text": { "type": "string", "minLength": 1, "maxLength": 256, "description": "Visible text unique to the intended UI state, such as the open dialog title. Checked against editable board text." },
+          "file_path": { "type": "string", "minLength": 1, "description": "Unused absolute .pen path. Omit to create a PenX draft." }
+        },
+        "oneOf": [{ "required": ["capture_file"] }, { "required": ["url"] }, { "required": ["source_file"] }, { "required": ["electron_endpoint"] }],
+        "dependencies": {
+          "state": ["source_file"], "viewport": ["url"], "wait": ["url"], "electron_endpoint": ["target_id"], "target_id": ["electron_endpoint"],
+          "selector": { "anyOf": [{ "required": ["url"] }, { "required": ["electron_endpoint"] }] }
+        }, "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "openWorldHint": true }
+    },
+    {
+      "name": "read_penx_skill",
+      "description": "Read the PenX workflow by section, search local styles by keyword, or look up one style's design tokens and guidance.\nOmit name for the workflow table of contents and section='workflow' to read one page of it. Use name='templates' with query to search the index, null for available names, or 'style/<id>' for one style.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "local",
+            "title": "Name"
+          },
+          "query": { "type": "string", "minLength": 1, "description": "Style keywords for templates, matched together without case sensitivity." },
+          "offset": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Continue the same query, guide or workflow page using its nextOffset." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50, "description": "Maximum styles in a templates page. Defaults to 20." },
+          "section": { "type": "string", "enum": ["guide", "workflow"], "description": "Read one page of the selected style's guide, or of the workflow document." },
+          "detail": { "type": "string", "enum": ["summary", "full"], "description": "Full returns a complete style entry including preview paths, an uncapped path table for the unfiltered template index, or the whole workflow document." }
+        },
+        "title": "read_penx_skillArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "read_penx_skillOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+
+    {
+      "name": "create_design",
+      "description": "Create a saved board with an editable frame. Returns rootId and revision for apply_batch, plus pageId when creating a paged board.",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "width": {
+            "default": 1200,
+            "minimum": 1,
+            "title": "Width",
+            "type": "integer"
+          },
+          "height": {
+            "default": 800,
+            "minimum": 1,
+            "title": "Height",
+            "type": "integer"
+          },
+          "name": {
+            "default": "Page 1",
+            "title": "Name",
+            "type": "string"
+          },
+          "page_name": { "type": "string", "minLength": 1, "description": "Name of the first page in a new 2.26 board. Omit for the existing single-frame format." }
+        },
+        "required": [
+          "file_path"
+        ],
+        "title": "create_designArguments",
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "create_designDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inspect_design",
+      "description": "Inspect a known board for its saved revision and enclosing frame before editing or following up a node ID.\nWith no ID, returns the sole top-level frame when available. Use read_nodes(depth=1) for multiple pages. Verify attached references with resolve_selection_reference. canvasId identifies a unique connected canvas showing this file and revision, or is null when none can be identified. history reports whether snapshots exist and lists up to three recent ones; snapshots are read-only.",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "frame_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Frame Id"
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Node Id"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "title": "inspect_designArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "inspect_designDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "resolve_selection_reference",
+      "description": "Resolve the nodes attached to an earlier message without reading live selection.\nPass the reference's own file_path, revision, mode and nodes. A confirmed result carries the file and revision to use for an authorized edit; history stays read-only and an unverifiable target has none.",
+      "inputSchema": {
+        "$defs": {
+          "SelectionReferenceNode": {
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "type": {
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "type"
+            ],
+            "title": "SelectionReferenceNode",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "saved",
+              "history",
+              "draft"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/$defs/SelectionReferenceNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "file_path",
+          "revision",
+          "mode",
+          "nodes"
+        ],
+        "title": "resolve_selection_referenceArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "resolve_selection_referenceDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+
+    {
+      "name": "read_nodes",
+      "description": "Read a compact node tree and the saved revision it was read from.\n\n    Pass a frame or node ID to limit the subtree. canvasId identifies a unique connected\n    canvas showing that file and revision, or is null when none can be identified.\n    Use snapshotFile from live_canvas_status to read a historical preview.\n    ",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Node Id"
+          },
+          "depth": {
+            "default": 2,
+            "maximum": 8,
+            "minimum": 0,
+            "title": "Depth",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 80,
+            "maximum": 250,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "title": "read_nodesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "read_nodesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_nodes",
+      "description": "Locate a layer ID from visible text, a layer name, a type or a subtree before inspecting or editing it.\nFilters combine and are case-sensitive. Text hits include an excerpt. Follow nextOffset with the same filters for more matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_path": { "type": "string", "minLength": 1, "description": "Absolute saved .pen path." },
+          "name": { "type": "string", "minLength": 1, "description": "Layer name glob, for example \"Button/*\"." },
+          "text": { "type": "string", "minLength": 1, "description": "Literal substring of a text or note layer's content. String variables use the saved layer theme." },
+          "type": { "type": "string", "minLength": 1, "description": "Exact node type, for example text or frame." },
+          "exact": { "type": "boolean", "default": false, "description": "Require the full literal layer name or text for each supplied filter." },
+          "within": { "type": "string", "minLength": 1, "description": "Only search inside this node ID and its descendants." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 500, "default": 20, "description": "Maximum hits per page. A summary page may end earlier to fit the result budget." },
+          "offset": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Continue at the returned nextOffset with the same filters." },
+          "expected_revision": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Pin subsequent pages to the first result's revision." },
+          "detail": { "type": "string", "enum": ["summary", "full"], "description": "Summary returns an ID path. Full returns each ancestor's ID, name and type." }
+        },
+        "required": ["file_path"], "additionalProperties": false
+      },
+      "outputSchema": { "type": "object", "additionalProperties": true },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "get_node",
+      "description": "Read the saved properties of an exact node ID and optionally its close descendants.",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "node_id": {
+            "title": "Node Id",
+            "type": "string"
+          },
+          "depth": {
+            "default": 0,
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Depth",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "file_path",
+          "node_id"
+        ],
+        "title": "get_nodeArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_nodeDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_variables",
+      "description": "Read the document's variables and where each one is used.\n\n    usage lists every referenced variable with a count, sample node IDs and the properties that reference it. unused lists declared variables nothing references, and undeclared lists $names the document uses without declaring them.\n    ",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "title": "list_variablesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_variablesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lint_design",
+      "description": "Check tree integrity and layout warnings in the saved design.",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "strict": {
+            "default": false,
+            "title": "Strict",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "title": "lint_designArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "lint_designDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "apply_batch",
+      "description": "Edit a saved frame in one atomic batch once its target and revision are known.\nPass operations or a generated operations_file. Use frame_id for scoped edits or document_wide for authorized page or global changes. An add with 'as' defines @alias for later operations. Re-read the target after a conflict. diskState reports dry_run, unchanged or saved. Verify a queued panel refresh with live_canvas_status.",
+      "inputSchema": {
+        "$defs": {
+          "Add": {
+            "properties": {
+              "op": {
+                "const": "add",
+                "title": "Op",
+                "type": "string"
+              },
+              "parent": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Parent"
+              },
+              "node": {
+                "additionalProperties": true,
+                "title": "Node",
+                "type": "object"
+              },
+              "as": {
+                "title": "As",
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "parent",
+              "node"
+            ],
+            "title": "Add",
+            "type": "object"
+          },
+          "Delete": {
+            "properties": {
+              "op": {
+                "const": "delete",
+                "title": "Op",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "id"
+            ],
+            "title": "Delete",
+            "type": "object"
+          },
+          "LiveActor": {
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "model": {
+                "title": "Model",
+                "type": "string"
+              },
+              "role": {
+                "title": "Role",
+                "type": "string"
+              }
+            },
+            "title": "LiveActor",
+            "type": "object"
+          },
+          "Move": {
+            "properties": {
+              "op": {
+                "const": "move",
+                "title": "Op",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "parent": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Parent"
+              },
+              "index": {
+                "title": "Index",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "op",
+              "id",
+              "parent"
+            ],
+            "title": "Move",
+            "type": "object"
+          },
+          "SetVariable": {
+            "properties": {
+              "op": {
+                "const": "setvar",
+                "title": "Op",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value"
+              },
+              "type": {
+                "enum": [
+                  "color",
+                  "number",
+                  "string",
+                  "boolean"
+                ],
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "name",
+              "value"
+            ],
+            "title": "SetVariable",
+            "type": "object"
+          },
+          "Update": {
+            "properties": {
+              "op": {
+                "const": "update",
+                "title": "Op",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "set": {
+                "additionalProperties": true,
+                "title": "Set",
+                "type": "object"
+              },
+              "unset": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Unset",
+                "type": "array"
+              }
+            },
+            "required": [
+              "op",
+              "id"
+            ],
+            "title": "Update",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "expected_revision": {
+            "title": "Expected Revision",
+            "type": "string"
+          },
+          "operations_file": { "type": "string", "minLength": 1, "description": "Absolute path to a regular .json file containing a UTF-8 operations array, up to 32 MiB. The response includes the first 25 results by default." },
+          "result_limit": { "type": "integer", "minimum": 0, "description": "Maximum per-operation results returned. All operations still run. Inline batches return all results by default." },
+          "operations": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "add": "#/$defs/Add",
+                  "delete": "#/$defs/Delete",
+                  "move": "#/$defs/Move",
+                  "setvar": "#/$defs/SetVariable",
+                  "update": "#/$defs/Update"
+                },
+                "propertyName": "op"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Add"
+                },
+                {
+                  "$ref": "#/$defs/Update"
+                },
+                {
+                  "$ref": "#/$defs/Delete"
+                },
+                {
+                  "$ref": "#/$defs/Move"
+                },
+                {
+                  "$ref": "#/$defs/SetVariable"
+                }
+              ]
+            },
+            "title": "Operations",
+            "type": "array"
+          },
+          "frame_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Frame Id"
+          },
+          "document_wide": {
+            "default": false,
+            "title": "Document Wide",
+            "type": "boolean"
+          },
+          "dry_run": {
+            "default": false,
+            "title": "Dry Run",
+            "type": "boolean"
+          },
+          "actor": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/LiveActor"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "file_path",
+          "expected_revision"
+        ],
+        "oneOf": [{ "required": ["operations"] }, { "required": ["operations_file"] }],
+        "title": "apply_batchArguments",
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "apply_batchDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "screenshot_frame",
+      "description": "Return a PNG for this exact frame, including nested frames.\n\n    Uses the local CSS preview renderer. Pass expected_revision to capture a specific save. Pass output_path to save the PNG to an unused absolute .png path instead of returning it inline; the result then reports the saved out path.\n    ",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "frame_id": {
+            "title": "Frame Id",
+            "type": "string"
+          },
+          "output_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Output Path"
+          },
+          "expected_revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expected Revision"
+          }
+        },
+        "required": [
+          "file_path",
+          "frame_id"
+        ],
+        "title": "screenshot_frameArguments",
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+
+
+    {
+      "name": "export_design_assets",
+      "description": "Export selected layers for use in a website or app as components, HTML/CSS or SVG.\nComponents return a session-local previewUrl and a saved preview path. Import mount from a node module or use entry.import for its React or Vue wrapper. The manifest includes source IDs, fonts and warnings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_path": { "type": "string", "minLength": 1, "description": "Absolute saved .pen path." },
+          "expected_revision": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Saved revision from inspect_design." },
+          "node_ids": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 64, "uniqueItems": true },
+          "output_directory": { "type": "string", "minLength": 1, "description": "Unused absolute directory. For components, omit to create a new folder beside the board. Required for HTML/CSS and SVG." },
+          "format": { "type": "string", "enum": ["html-css", "svg", "component"], "default": "html-css" },
+          "framework": { "type": "string", "enum": ["vanilla", "react", "vue"], "description": "Optional with format=component. Omit for vanilla mount() or select react or vue for a framework wrapper." }
+        },
+        "required": ["file_path", "expected_revision", "node_ids"],
+        "anyOf": [{ "required": ["output_directory"] }, { "required": ["format"], "properties": { "format": { "const": "component" } } }],
+        "additionalProperties": false
+      },
+      "outputSchema": { "type": "object", "additionalProperties": true },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "review_frames",
+      "description": "Compare screens or states side by side in one labeled PNG and optionally measure the same controls across frames.\nReturns frame and node IDs. Pass inspect_node_ids to compare geometry and typography in the CSS preview. Open the returned out path to see the image.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_path": { "type": "string", "minLength": 1, "description": "Absolute saved .pen path." },
+          "expected_revision": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "frame_ids": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 40, "uniqueItems": true, "description": "Frames in display order. Include a reference frame for visual comparison." },
+          "output_path": { "type": "string", "minLength": 1, "description": "Unused absolute .png path." },
+          "inspect_node_ids": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 20, "uniqueItems": true, "description": "Controls or text to measure. Use saved IDs, or instanceId/childId for an overridden layer in a selected state." }
+        },
+        "required": ["file_path", "expected_revision", "frame_ids", "output_path"], "additionalProperties": false
+      },
+      "outputSchema": { "type": "object", "additionalProperties": true },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "measure_frame",
+      "description": "Check a frame's layout or pass two node IDs to measure their edge-to-edge distance in CSS pixels, including layers under different parents.\nThe default frame summary pages through bounds and reports samples of gaps, overlaps, aligned edges and clipping. Selected node IDs include computed styles. Use detail='full' for an expanded frame report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_path": { "type": "string", "minLength": 1, "description": "Absolute saved .pen path." },
+          "frame_id": { "type": "string", "minLength": 1, "description": "Saved frame ID from inspect_design or read_nodes." },
+          "expected_revision": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Optional. Pin the measurement to a saved revision." },
+          "node_ids": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 200, "uniqueItems": true, "description": "Layers in this frame. Two IDs also return horizontal, vertical and shortest edge distances." },
+          "offset": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Continue the frame's node index at page.nextOffset." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 2000, "description": "Maximum node rows. Missing lists requested IDs without a returned row. A two-node distance uses both rendered bounds." },
+          "detail": { "type": "string", "enum": ["summary", "full"], "description": "Whole-frame report. Defaults to summary. Selecting node_ids always returns their computed styles." }
+        },
+        "required": ["file_path", "frame_id"], "additionalProperties": false
+      },
+      "outputSchema": { "type": "object", "additionalProperties": true },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "inspect_style",
+      "description": "Check a frame or layer for actual fonts, colors, spacing and WCAG text contrast when reviewing visual consistency or legibility.\nPass node_id for a subtree or text layer. Translucent text is composited over its background. Ambiguous backdrops and group opacity count as unknown. detail='full' returns the whole report capped to one page and lists what it omitted.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_path": { "type": "string", "minLength": 1, "description": "Absolute saved .pen path." },
+          "frame_id": { "type": "string", "minLength": 1, "description": "Saved frame ID from inspect_design or read_nodes." },
+          "expected_revision": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Optional. Pin the report to a saved revision." },
+          "node_id": { "type": "string", "minLength": 1, "description": "Report one subtree inside the frame." },
+          "detail": { "type": "string", "enum": ["summary", "full"], "description": "Full expands the aggregated style report and contrast samples." }
+        },
+        "required": ["file_path", "frame_id"], "additionalProperties": false
+      },
+      "outputSchema": { "type": "object", "additionalProperties": true },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "list_boards",
+      "description": "Find saved local .pen boards, newest first, one page at a time.\n\n    Omit directory for PenX recent files and drafts, or pass an absolute directory to list its direct .pen files. query matches the file name or path without case sensitivity. Each board has file (absolute path), name, mtime (Unix milliseconds) and size (bytes); pass its file as file_path to open_board or inspect_design. Follow nextOffset for more.\n    ",
+      "inputSchema": {
+        "properties": {
+          "directory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Directory"
+          },
+          "query": { "type": "string", "minLength": 1, "description": "Match the file name or path without case sensitivity." },
+          "offset": { "type": "integer", "minimum": 0, "description": "Continue at the returned nextOffset." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 200, "default": 20, "description": "Maximum boards per page." }
+        },
+        "title": "list_boardsArguments",
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_boardsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+
+    {
+      "name": "open_board",
+      "description": "Open a saved .pen in the existing PenX panel, or return instructions to open it.\n\n    Pass an absolute path, for example file from list_boards. Use view_id to choose a\n    panel explicitly. Returns file and state='queued' with viewId when the panel accepts\n    the request, or state='manual' with a hint (and viewIds if a panel choice is needed).\n    Check live_canvas_status to confirm the board actually loaded.\n    ",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "view_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "View Id"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "title": "open_boardArguments",
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "open_boardDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "open_live_canvas",
+      "description": "Prepare an official pen.dev embed for a saved local design.\nOpen the returned URL in an in-app browser to edit it in the pen.dev web editor. Use open_board to reuse the PenX panel instead.",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "title": "open_live_canvasArguments",
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "open_live_canvasDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "live_canvas_status",
+      "description": "List live PenX views, including the right-side panel and read-only historical previews.\nOmit arguments for all of them. Each result has the local file, selection, editor revision, canvasId and viewId. Compare the editor revision with the saved one, and read snapshotFile for a historical preview.",
+      "inputSchema": {
+        "properties": {
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "File Path"
+          },
+          "canvas_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Canvas Id"
+          }
+        },
+        "title": "live_canvas_statusArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "live_canvas_statusDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "call_live_canvas",
+      "description": "Call a native tool in an existing live PenX view.\nGet file and canvasId from live_canvas_status. Call save to flush the editor to the local file. For local file work use inspect_design, apply_batch or screenshot_frame instead.",
+      "inputSchema": {
+        "$defs": {
+          "LiveActor": {
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "model": {
+                "title": "Model",
+                "type": "string"
+              },
+              "role": {
+                "title": "Role",
+                "type": "string"
+              }
+            },
+            "title": "LiveActor",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
+          "name": {
+            "enum": [
+              "get_app_state",
+              "execute",
+              "read_skill",
+              "get_style",
+              "save"
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "arguments": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Arguments"
+          },
+          "canvas_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Canvas Id"
+          },
+          "actor": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/LiveActor"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "file_path",
+          "name"
+        ],
+        "title": "call_live_canvasArguments",
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "annotations": {
+        "openWorldHint": false
+      }
+    }
+  ]
+}

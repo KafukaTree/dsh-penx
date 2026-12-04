@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PenX 画板",
+    "description": "在 DSH 侧栏编辑画板、从网址导入页面，或选中画框导出带样式和控件的组件。Agent 可通过本机 MCP 将运行中的 Electron 窗口导入为可编辑图层。交互式编辑器从 app.pen.dev 加载。"
+  }
+}

@@ -1,0 +1,1 @@
+This build does not ship guides extracted from the Pencil app. Use `dsh-penx skill local` for the PenX workflow.

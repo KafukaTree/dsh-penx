@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pen native embed protocol fixture</title>
+<label>Document JSON <textarea></textarea></label>
+<button type="button">Send storage write</button>
+<script>
+  // Served by Playwright at the production iframe URL. Only the editor side of
+  // the port is simulated. The embedding page, bridge and disk are real.
+  const field = document.querySelector('textarea');
+  addEventListener('message', async event => {
+    if (event.source !== parent || event.data?.type !== 'pen:connect') return;
+    const port = event.ports[0];
+    const fileURI = event.data.fileURI;
+    const pending = new Map();
+    let sequence = 0;
+    let saved;
+    let saving = Promise.resolve();
+    function request(method, payload) {
+      const id = 'fixture-' + ++sequence;
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(Error('No reply for ' + method)), 8000);
+        pending.set(id, response => { clearTimeout(timer); resolve(response); });
+        port.postMessage({ kind: 'request', id, method, payload });
+      });
+    }
+    function write() {
+      const content = field.value;
+      saving = saving.then(async () => {
+        const reply = await request('storage-write', { fileURI, content });
+        if (reply.payload === 0) saved = content;
+        return reply;
+      });
+      return saving;
+    }
+    port.onmessage = async ({data}) => {
+      if (data.kind === 'response') {
+        pending.get(data.id)?.(data);
+        pending.delete(data.id);
+      } else if (data.kind === 'request') {
+        let result;
+        if (data.method === 'save') result = field.value === saved ? {payload: 1} : await write();
+        else if (data.method === 'mcp-tool-call' && data.payload?.name === 'get_app_state') {
+          result = {payload: {content: [{type: 'text', text: fileURI}]}};
+        } else result = {error: {message: 'Unsupported fixture method: ' + data.method}};
+        port.postMessage({kind: 'response', id: data.id, payload: result.payload, error: result.error});
+      }
+    };
+    const loaded = await request('storage-load', {fileURI});
+    if (loaded.error) throw Error(loaded.error.message);
+    field.value = saved = loaded.payload.content;
+    document.querySelector('button').onclick = write;
+    window.fixture = {
+      fileURI, request, write,
+      select(nodes) { port.postMessage({kind: 'notification', method: 'selection-changed', payload: {nodes}}); },
+    };
+    port.postMessage({kind: 'ready'});
+  });
+  parent.postMessage({type: 'pen:ready'}, '*');
+</script>

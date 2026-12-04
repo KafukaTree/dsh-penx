@@ -1,0 +1,55 @@
+name: Release smoke
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+      - name: Validate the public source allowlist
+        run: node release/pack-source.mjs (Join-Path $env:RUNNER_TEMP 'PenX public source')
+      - name: Install locked build inputs
+        working-directory: ${{ runner.temp }}/PenX public source
+        run: npm --prefix dsh-plugin ci --registry=https://registry.npmjs.org --no-audit --no-fund
+      - name: Build and verify the source
+        working-directory: ${{ runner.temp }}/PenX public source
+        run: npm --prefix dsh-plugin test
+      - name: Provision independent Chromium on Linux
+        if: runner.os == 'Linux'
+        working-directory: ${{ runner.temp }}/PenX public source/dsh-plugin
+        run: npm exec --no -- playwright-core install --with-deps chromium
+      - name: Provision independent Chromium on Windows and macOS
+        if: runner.os != 'Linux'
+        working-directory: ${{ runner.temp }}/PenX public source/dsh-plugin
+        run: npm exec --no -- playwright-core install chromium
+      - name: Pack and exercise the release tarball
+        working-directory: ${{ runner.temp }}/PenX public source
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP 'PenX release'
+          npm --prefix dsh-plugin run pack:release -- "$output"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $package = Get-ChildItem -LiteralPath $output -File -Filter 'dsh-penx-*.tgz'
+          if (@($package).Count -ne 1) { throw 'Expected exactly one release tarball' }
+          node dsh-plugin/scripts/package-test.mjs --archive-only "$($package.FullName)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node dsh-plugin/scripts/public-smoke.mjs "$($package.FullName)"

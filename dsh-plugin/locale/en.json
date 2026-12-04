@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PenX boards",
+    "description": "Edit boards in the DSH sidebar, import a webpage by URL, or select a frame to export a component with styles and controls. Agents can import a running Electron window as editable layers with the local MCP tools. The editor loads from app.pen.dev."
+  }
+}

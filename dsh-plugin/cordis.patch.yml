@@ -1,0 +1,6 @@
+# dsh-penx bundle layer: PenX 实时画布。
+# 一条 row 同时挂载 Host 半（bridge 进程 + 路由 + 智能体指引段）与 Client 半（右侧栏画布 tab）。
+- insert:
+    - id: dsh-penx
+      name: 'dsh-penx'
+      config: {}

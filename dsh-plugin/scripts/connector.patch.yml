@@ -1,0 +1,15 @@
+- insert:
+    - id: dsh-penx-runtime
+      name: dsh-penx/runtime
+    - id: dsh-penx-mcp
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      inject: [penxRuntime]
+      config:
+        serverName: penx-local
+        transport: stdio
+        command: !!js ctx.penxRuntime.mcpCommand
+        args: !!js ctx.penxRuntime.mcpArgs
+        env: !!js ctx.penxRuntime.mcpEnv
+        cwd: !!js ctx.penxRuntime.root
+        toolCallTimeoutMs: 600000
+        toolLoading: on-demand

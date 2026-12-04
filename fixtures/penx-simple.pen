@@ -1,0 +1,49 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "页面 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "yvnma",
+          "x": -77,
+          "y": -354,
+          "name": "Page 1",
+          "clip": true,
+          "width": 800,
+          "height": 500,
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 16,
+              "id": "24FQ9",
+              "x": 40,
+              "y": 40,
+              "name": "Box",
+              "fill": "#0F766E",
+              "width": 320,
+              "height": 180
+            },
+            {
+              "type": "text",
+              "id": "9ehLJ",
+              "x": 400,
+              "y": 80,
+              "name": "Title",
+              "fill": "#111827",
+              "content": "PenX DSH",
+              "fontFamily": "Inter",
+              "fontSize": 48,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "5dfb4118-7e38-4b8d-aea9-0c02c7052f6e"
+}

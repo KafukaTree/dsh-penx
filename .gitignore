@@ -1,0 +1,29 @@
+# Local settings, credentials and browser/DSH profiles
+.env
+.env.*
+.npmrc
+.dsh/
+.penx-history/
+.playwright/
+*.pem
+*.key
+
+# Generated dependencies, release artifacts and output
+node_modules/
+/dsh-plugin/lib/
+/dsh-plugin/runtime/
+/dsh-plugin/npm-shrinkwrap.json
+/dist/
+/coverage/
+/test-results/
+*.tgz
+*.log
+
+# Do not add local Pencil installations or developer-only material
+/asar-out/
+/backups/
+/live-probe/*
+!/live-probe/client_chip_test.mjs
+!/live-probe/native-embed-fixture.html
+!/live-probe/native-recovery-test.mjs
+.DS_Store

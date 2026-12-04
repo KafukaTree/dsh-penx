@@ -1,0 +1,4246 @@
+{
+  "version": "2.25",
+  "themes": {
+    "Mode": [
+      "Light",
+      "Dark"
+    ]
+  },
+  "variables": {
+    "--background": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#F6F6F6"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#151515"
+        }
+      ]
+    },
+    "--surface": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#FFFFFF"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#1D1D1D"
+        }
+      ]
+    },
+    "--panel": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#FAFAFA"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#232323"
+        }
+      ]
+    },
+    "--foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#0A0A0A"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#F5F5F5"
+        }
+      ]
+    },
+    "--muted-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#5D5D5D"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#BCBCBC"
+        }
+      ]
+    },
+    "--disabled-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#71717A"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#929292"
+        }
+      ]
+    },
+    "--border": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#E4E4E7"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#3A3A3A"
+        }
+      ]
+    },
+    "--control-border": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#D4D4D8"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#686868"
+        }
+      ]
+    },
+    "--ring": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#71717A"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#AEAEAE"
+        }
+      ]
+    },
+    "--popover-shadow": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#0000001A"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#00000050"
+        }
+      ]
+    },
+    "--accent": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#E9EAEC"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#373737"
+        }
+      ]
+    },
+    "--accent-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#18181B"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#EBEBEB"
+        }
+      ]
+    },
+    "--primary-hover": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#303034"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#FFFFFF"
+        }
+      ]
+    },
+    "--primary-pressed": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#0A0A0A"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#D4D4D4"
+        }
+      ]
+    },
+    "--primary-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#FFFFFF"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#171717"
+        }
+      ]
+    },
+    "--border-width": {
+      "type": "number",
+      "value": 1
+    },
+    "--ring-width": {
+      "type": "number",
+      "value": 2
+    },
+    "--radius-inset": {
+      "type": "number",
+      "value": 6
+    },
+    "--radius-control": {
+      "type": "number",
+      "value": 10
+    },
+    "--radius-popover": {
+      "type": "number",
+      "value": 16
+    },
+    "--radius-panel": {
+      "type": "number",
+      "value": 24
+    },
+    "--space-4": {
+      "type": "number",
+      "value": 4
+    },
+    "--space-8": {
+      "type": "number",
+      "value": 8
+    },
+    "--space-12": {
+      "type": "number",
+      "value": 12
+    },
+    "--space-16": {
+      "type": "number",
+      "value": 16
+    },
+    "--font-sans": {
+      "type": "string",
+      "value": "PingFang SC"
+    },
+    "--font-mono": {
+      "type": "string",
+      "value": "Menlo"
+    },
+    "--sidebar-accent-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#18181B"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#EBEBEB"
+        }
+      ]
+    },
+    "--sidebar-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#0A0A0A"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#F5F5F5"
+        }
+      ]
+    },
+    "--sidebar-muted-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#5D5D5D"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#BCBCBC"
+        }
+      ]
+    },
+    "--sidebar-border": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#E4E4E7"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#3A3A3A"
+        }
+      ]
+    },
+    "--sidebar": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#FAFAFA"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#232323"
+        }
+      ]
+    },
+    "--primary": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#18181B"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#EBEBEB"
+        }
+      ]
+    },
+    "--disabled-background": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#F4F4F5"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#2D2D2D"
+        }
+      ]
+    },
+    "--select-open-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#18181B"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#EBEBEB"
+        }
+      ]
+    },
+    "--select-open-background": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#E9EAEC"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#373737"
+        }
+      ]
+    },
+    "--sidebar-hover": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#F4F4F5"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#2D2D2D"
+        }
+      ]
+    },
+    "--sidebar-accent": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#E9EAEC"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#373737"
+        }
+      ]
+    },
+    "--popover": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#FFFFFF"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#1D1D1D"
+        }
+      ]
+    },
+    "--popover-border": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#E4E4E7"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#3A3A3A"
+        }
+      ]
+    },
+    "--popover-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#0A0A0A"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#F5F5F5"
+        }
+      ]
+    },
+    "--popover-hover": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#F4F4F5"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#2D2D2D"
+        }
+      ]
+    },
+    "--popover-accent-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#18181B"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#EBEBEB"
+        }
+      ]
+    },
+    "--popover-accent": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#E9EAEC"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#373737"
+        }
+      ]
+    },
+    "--popover-muted-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#5D5D5D"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#BCBCBC"
+        }
+      ]
+    },
+    "--panel-shadow-contact": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#00000008"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#00000038"
+        }
+      ]
+    },
+    "--panel-shadow": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#00000006"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#00000026"
+        }
+      ]
+    },
+    "--workspace-shadow-contact": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#0000000A"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#00000045"
+        }
+      ]
+    },
+    "--workspace-shadow": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#0000000C"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#00000055"
+        }
+      ]
+    },
+    "--popover-shadow-contact": {
+      "type": "color",
+      "value": [
+        {
+          "theme": {
+            "Mode": "Light"
+          },
+          "value": "#00000014"
+        },
+        {
+          "theme": {
+            "Mode": "Dark"
+          },
+          "value": "#00000045"
+        }
+      ]
+    },
+    "--workspace-shadow-contact-blur": {
+      "type": "number",
+      "value": 5
+    },
+    "--workspace-shadow-contact-offset-y": {
+      "type": "number",
+      "value": 2
+    },
+    "--workspace-shadow-blur": {
+      "type": "number",
+      "value": 24
+    },
+    "--workspace-shadow-offset-y": {
+      "type": "number",
+      "value": 8
+    },
+    "--panel-shadow-contact-blur": {
+      "type": "number",
+      "value": 3
+    },
+    "--panel-shadow-contact-offset-y": {
+      "type": "number",
+      "value": 1
+    },
+    "--panel-shadow-blur": {
+      "type": "number",
+      "value": 10
+    },
+    "--panel-shadow-offset-y": {
+      "type": "number",
+      "value": 3
+    },
+    "--popover-shadow-contact-blur": {
+      "type": "number",
+      "value": 4
+    },
+    "--popover-shadow-contact-offset-y": {
+      "type": "number",
+      "value": 2
+    },
+    "--popover-shadow-blur": {
+      "type": "number",
+      "value": 20
+    },
+    "--popover-shadow-offset-y": {
+      "type": "number",
+      "value": 8
+    }
+  },
+  "children": [
+    {
+      "type": "frame",
+      "id": "pencil-kit",
+      "name": "Pencil 主题 · 组件库",
+      "width": 1440,
+      "height": 1604,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "title",
+          "name": "Pencil 主题",
+          "content": "Pencil 主题",
+          "fontFamily": "$--font-sans",
+          "fontSize": 48,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 56,
+          "y": 35
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "name": "工作区模板与可复用界面控件",
+          "content": "工作区模板与可复用界面控件",
+          "fontFamily": "$--font-sans",
+          "fontSize": 16,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 59,
+          "y": 101
+        },
+        {
+          "type": "ref",
+          "id": "header-mode-icon",
+          "ref": "icon-layers",
+          "fill": "$--accent-foreground",
+          "name": "图标 / 图层",
+          "x": 1195,
+          "y": 72
+        },
+        {
+          "type": "text",
+          "id": "header-mode",
+          "name": "浅色 / 深色共用母版",
+          "content": "浅色 / 深色共用母版",
+          "fontFamily": "$--font-sans",
+          "fontSize": 13,
+          "fontWeight": "550",
+          "fill": "$--muted-foreground",
+          "x": 1222,
+          "y": 70
+        },
+        {
+          "type": "frame",
+          "id": "workspace",
+          "name": "工作区 / 外壳",
+          "width": 1328,
+          "height": 604,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "workspace-header",
+              "name": "工作区 / 页眉",
+              "width": "fill_container",
+              "height": 66,
+              "layout": "vertical",
+              "padding": [
+                0,
+                24
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "workspace-toolbar",
+                  "name": "工作区 / 工具栏",
+                  "width": "fill_container",
+                  "height": 65,
+                  "layout": "horizontal",
+                  "padding": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "workspace-identity",
+                      "name": "工作区 / 路径",
+                      "width": 160,
+                      "height": 40,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "app-brand",
+                          "ref": "icon-layout-grid",
+                          "fill": "$--accent-foreground",
+                          "name": "图标 / 网格",
+                          "x": 0,
+                          "y": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "app-brand-name",
+                          "name": "工作台",
+                          "content": "工作台",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 17,
+                          "fontWeight": "650",
+                          "fill": "$--foreground",
+                          "x": 30,
+                          "y": 9
+                        },
+                        {
+                          "type": "text",
+                          "id": "app-crumb",
+                          "name": "/   资产库",
+                          "content": "/   资产库",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "fill": "$--muted-foreground",
+                          "x": 100,
+                          "y": 11
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "workspace-actions",
+                      "name": "工作区 / 操作",
+                      "width": "fit_content",
+                      "height": 40,
+                      "layout": "horizontal",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "app-search",
+                          "ref": "input-search",
+                          "width": 244,
+                          "variant": {
+                            "State": "Rest"
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "app-primary",
+                          "ref": "button-primary",
+                          "name": "操作 / 新建组件",
+                          "width": 108,
+                          "variant": {
+                            "State": "Default"
+                          },
+                          "descendants": {
+                            "primary-default-label": {
+                              "content": "新建组件"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "app-top-line",
+                  "name": "分隔线",
+                  "width": "fill_container",
+                  "height": 1,
+                  "fill": "$--border"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "workspace-body",
+              "name": "工作区 / 主体",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "horizontal",
+              "gap": 26,
+              "padding": [
+                0,
+                20,
+                22,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sidebar",
+                  "name": "侧栏 / 展开",
+                  "width": 218,
+                  "height": "fill_container(496)",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sidebar-title",
+                      "name": "侧栏 / 页眉",
+                      "width": "fill_container",
+                      "height": 42,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "side-title-icon",
+                          "ref": "icon-panel-left",
+                          "fill": "$--sidebar-accent-foreground",
+                          "name": "图标 / 侧栏"
+                        },
+                        {
+                          "type": "text",
+                          "id": "sidebar-title-label",
+                          "name": "工作台",
+                          "content": "工作台",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 17,
+                          "fontWeight": "650",
+                          "fill": "$--sidebar-foreground"
+                        }
+                      ],
+                      "gap": "$--space-8",
+                      "alignItems": "center",
+                      "padding": [
+                        0,
+                        "$--space-12"
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sidebar-content",
+                      "name": "侧栏 / 内容",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$--space-12",
+                      "slot": [
+                        "sidebar-group",
+                        "nav-item"
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "sidebar-group",
+                          "name": "侧栏 / 导航分组",
+                          "width": "fill_container(194)",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "sidebar-group-caption",
+                              "name": "侧栏 / 分组标题",
+                              "width": "fill_container",
+                              "height": 22,
+                              "layout": "horizontal",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "sidebar-group-label",
+                                  "name": "浏览",
+                                  "content": "浏览",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "fill": "$--sidebar-muted-foreground"
+                                }
+                              ],
+                              "padding": [
+                                0,
+                                "$--space-12"
+                              ],
+                              "alignItems": "center"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "sidebar-slot",
+                              "name": "侧栏 / 导航列表",
+                              "width": "fill_container",
+                              "height": "fit_content",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "side-overview",
+                                  "ref": "nav-item",
+                                  "name": "导航 / 总览",
+                                  "width": "fill_container",
+                                  "variant": {
+                                    "State": "Rest"
+                                  },
+                                  "descendants": {
+                                    "nav-rest-label": {
+                                      "content": "总览"
+                                    },
+                                    "nav-rest-glyph": {
+                                      "icon": "panel-left",
+                                      "name": "图标 / 侧栏"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "side-library",
+                                  "ref": "nav-item",
+                                  "name": "导航 / 组件库",
+                                  "width": "fill_container",
+                                  "variant": {
+                                    "State": "Selected"
+                                  },
+                                  "descendants": {
+                                    "nav-selected-label": {
+                                      "content": "组件库"
+                                    },
+                                    "nav-selected-glyph": {
+                                      "icon": "layout-grid",
+                                      "name": "图标 / 网格"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "side-themes",
+                                  "ref": "nav-item",
+                                  "name": "导航 / 主题变量",
+                                  "width": "fill_container",
+                                  "variant": {
+                                    "State": "Rest"
+                                  },
+                                  "descendants": {
+                                    "nav-rest-label": {
+                                      "content": "主题变量"
+                                    },
+                                    "nav-rest-glyph": {
+                                      "icon": "layers",
+                                      "name": "图标 / 图层"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "side-files",
+                                  "ref": "nav-item",
+                                  "name": "导航 / 项目文件",
+                                  "width": "fill_container",
+                                  "variant": {
+                                    "State": "Rest"
+                                  },
+                                  "descendants": {
+                                    "nav-rest-label": {
+                                      "content": "项目文件"
+                                    },
+                                    "nav-rest-glyph": {
+                                      "icon": "folder-open",
+                                      "name": "图标 / 目录"
+                                    }
+                                  }
+                                }
+                              ],
+                              "gap": "$--space-4",
+                              "slot": [
+                                "nav-item"
+                              ]
+                            }
+                          ],
+                          "gap": "$--space-4",
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sidebar-footer",
+                      "name": "侧栏 / 页脚",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": "$--space-12",
+                      "slot": [
+                        "sidebar-separator",
+                        "nav-item"
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "sidebar-separator",
+                          "name": "侧栏 / 分隔线",
+                          "width": "fill_container(194)",
+                          "height": 1,
+                          "layout": "horizontal",
+                          "children": [],
+                          "fill": "$--sidebar-border",
+                          "reusable": true
+                        },
+                        {
+                          "type": "ref",
+                          "id": "side-settings",
+                          "ref": "nav-item",
+                          "name": "导航 / 设置",
+                          "width": "fill_container",
+                          "variant": {
+                            "State": "Rest"
+                          },
+                          "descendants": {
+                            "nav-rest-label": {
+                              "content": "设置"
+                            },
+                            "nav-rest-glyph": {
+                              "icon": "settings-2",
+                              "name": "图标 / 设置"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "fill": "$--sidebar",
+                  "cornerRadius": "$--radius-panel",
+                  "stroke": "$--sidebar-border",
+                  "strokeWidth": "$--border-width",
+                  "strokeAlignment": "inner",
+                  "padding": "$--space-12",
+                  "gap": "$--space-12",
+                  "reusable": true,
+                  "effect": [
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "offset": {
+                        "x": 0,
+                        "y": "$--panel-shadow-contact-offset-y"
+                      },
+                      "blur": "$--panel-shadow-contact-blur",
+                      "color": "$--panel-shadow-contact"
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "offset": {
+                        "x": 0,
+                        "y": "$--panel-shadow-offset-y"
+                      },
+                      "blur": "$--panel-shadow-blur",
+                      "color": "$--panel-shadow"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "workspace-content",
+                  "name": "工作区 / 内容区",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "horizontal",
+                  "gap": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "workspace-main",
+                      "name": "工作区 / 主内容",
+                      "width": "fill_container(756)",
+                      "height": "fill_container(496)",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "app-heading",
+                          "name": "界面组件",
+                          "content": "界面组件",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 31,
+                          "fontWeight": "650",
+                          "fill": "$--foreground",
+                          "x": 0,
+                          "y": 0
+                        },
+                        {
+                          "type": "text",
+                          "id": "app-desc",
+                          "name": "浏览可复用的界面控件与工作区模块。",
+                          "content": "浏览可复用的界面控件与工作区模块。",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "fill": "$--muted-foreground",
+                          "x": 2,
+                          "y": 47
+                        },
+                        {
+                          "type": "frame",
+                          "id": "app-tab-all",
+                          "name": "分类 / 全部组件",
+                          "width": 84,
+                          "height": 34,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "app-tab-all-label",
+                              "name": "全部组件",
+                              "content": "全部组件",
+                              "fontFamily": "$--font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "600",
+                              "fill": "$--accent-foreground",
+                              "x": 12,
+                              "y": 7
+                            }
+                          ],
+                          "x": 0,
+                          "y": 86,
+                          "fill": "$--accent",
+                          "cornerRadius": "$--radius-control"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "app-tab-nav",
+                          "name": "分类 / 导航",
+                          "width": 54,
+                          "height": 34,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "app-tab-nav-label",
+                              "name": "导航",
+                              "content": "导航",
+                              "fontFamily": "$--font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "fill": "$--muted-foreground",
+                              "x": 12,
+                              "y": 7
+                            }
+                          ],
+                          "x": 91,
+                          "y": 86,
+                          "cornerRadius": "$--radius-control"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "app-tab-input",
+                          "name": "分类 / 输入",
+                          "width": 54,
+                          "height": 34,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "app-tab-input-label",
+                              "name": "输入",
+                              "content": "输入",
+                              "fontFamily": "$--font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "fill": "$--muted-foreground",
+                              "x": 12,
+                              "y": 7
+                            }
+                          ],
+                          "x": 151,
+                          "y": 86,
+                          "cornerRadius": "$--radius-control"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "app-tab-overlay",
+                          "name": "分类 / 浮层",
+                          "width": 54,
+                          "height": 34,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "app-tab-overlay-label",
+                              "name": "浮层",
+                              "content": "浮层",
+                              "fontFamily": "$--font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "fill": "$--muted-foreground",
+                              "x": 12,
+                              "y": 7
+                            }
+                          ],
+                          "x": 211,
+                          "y": 86,
+                          "cornerRadius": "$--radius-control"
+                        },
+                        {
+                          "type": "ref",
+                          "id": "app-sort",
+                          "ref": "dropdown-trigger",
+                          "x": 594,
+                          "y": 83,
+                          "variant": {
+                            "State": "Closed"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "app-list",
+                          "name": "组件清单",
+                          "width": 756,
+                          "height": 338,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "app-col-component",
+                              "name": "组件名称",
+                              "content": "组件名称",
+                              "fontFamily": "$--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "550",
+                              "fill": "$--muted-foreground",
+                              "x": 13,
+                              "y": 0
+                            },
+                            {
+                              "type": "text",
+                              "id": "app-col-group",
+                              "name": "分类",
+                              "content": "分类",
+                              "fontFamily": "$--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "550",
+                              "fill": "$--muted-foreground",
+                              "x": 535,
+                              "y": 0
+                            },
+                            {
+                              "type": "frame",
+                              "id": "app-row-side",
+                              "name": "侧栏导航",
+                              "width": 756,
+                              "height": 61,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "app-row-side-tile",
+                                  "name": "app-row-side-tile",
+                                  "x": 12,
+                                  "y": 11,
+                                  "width": 42,
+                                  "height": 38,
+                                  "fill": "$--surface",
+                                  "cornerRadius": "$--radius-inset",
+                                  "stroke": "$--border",
+                                  "strokeWidth": "$--border-width",
+                                  "strokeAlignment": "inner"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "app-row-side-icon",
+                                  "ref": "icon-panel-left",
+                                  "fill": "$--accent-foreground",
+                                  "name": "图标 / 侧栏",
+                                  "x": 24,
+                                  "y": 21
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-side-name",
+                                  "name": "侧栏导航",
+                                  "content": "侧栏导航",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "650",
+                                  "fill": "$--foreground",
+                                  "x": 68,
+                                  "y": 9
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-side-descr",
+                                  "name": "导航项、分组与固定操作",
+                                  "content": "导航项、分组与固定操作",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "fill": "$--muted-foreground",
+                                  "x": 68,
+                                  "y": 32
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-side-group",
+                                  "name": "导航",
+                                  "content": "导航",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "fill": "$--muted-foreground",
+                                  "x": 535,
+                                  "y": 21
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "app-row-side-open",
+                                  "ref": "icon-arrow-up-right",
+                                  "fill": "$--accent-foreground",
+                                  "name": "图标 / 打开",
+                                  "x": 716,
+                                  "y": 21
+                                }
+                              ],
+                              "x": 0,
+                              "y": 28,
+                              "fill": "$--accent",
+                              "cornerRadius": "$--radius-control",
+                              "stroke": "$--border",
+                              "strokeWidth": "$--border-width",
+                              "strokeAlignment": "inner"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "app-row-button",
+                              "name": "操作按钮",
+                              "width": 756,
+                              "height": 61,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "app-row-button-tile",
+                                  "name": "app-row-button-tile",
+                                  "x": 12,
+                                  "y": 11,
+                                  "width": 42,
+                                  "height": 38,
+                                  "fill": "$--panel",
+                                  "cornerRadius": "$--radius-inset",
+                                  "stroke": "$--border",
+                                  "strokeWidth": "$--border-width",
+                                  "strokeAlignment": "inner"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "app-row-button-icon",
+                                  "ref": "icon-plus",
+                                  "fill": "$--accent-foreground",
+                                  "name": "图标 / 新增",
+                                  "x": 24,
+                                  "y": 21
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-button-name",
+                                  "name": "操作按钮",
+                                  "content": "操作按钮",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "650",
+                                  "fill": "$--foreground",
+                                  "x": 68,
+                                  "y": 9
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-button-descr",
+                                  "name": "默认、悬停、按下、焦点与禁用",
+                                  "content": "默认、悬停、按下、焦点与禁用",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "fill": "$--muted-foreground",
+                                  "x": 68,
+                                  "y": 32
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-button-group",
+                                  "name": "操作",
+                                  "content": "操作",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "fill": "$--muted-foreground",
+                                  "x": 535,
+                                  "y": 21
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "app-row-button-open",
+                                  "ref": "icon-arrow-up-right",
+                                  "fill": "$--muted-foreground",
+                                  "name": "图标 / 打开",
+                                  "x": 716,
+                                  "y": 21
+                                }
+                              ],
+                              "x": 0,
+                              "y": 99,
+                              "fill": "$--surface",
+                              "cornerRadius": "$--radius-control",
+                              "stroke": "$--border",
+                              "strokeWidth": "$--border-width",
+                              "strokeAlignment": "inner"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "app-row-menu",
+                              "name": "下拉菜单",
+                              "width": 756,
+                              "height": 61,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "app-row-menu-tile",
+                                  "name": "app-row-menu-tile",
+                                  "x": 12,
+                                  "y": 11,
+                                  "width": 42,
+                                  "height": 38,
+                                  "fill": "$--panel",
+                                  "cornerRadius": "$--radius-inset",
+                                  "stroke": "$--border",
+                                  "strokeWidth": "$--border-width",
+                                  "strokeAlignment": "inner"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "app-row-menu-icon",
+                                  "ref": "icon-chevron-down",
+                                  "fill": "$--accent-foreground",
+                                  "name": "图标 / 下拉",
+                                  "x": 24,
+                                  "y": 21
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-menu-name",
+                                  "name": "下拉菜单",
+                                  "content": "下拉菜单",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "650",
+                                  "fill": "$--foreground",
+                                  "x": 68,
+                                  "y": 9
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-menu-descr",
+                                  "name": "触发器、菜单容器与选中项",
+                                  "content": "触发器、菜单容器与选中项",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "fill": "$--muted-foreground",
+                                  "x": 68,
+                                  "y": 32
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-menu-group",
+                                  "name": "浮层",
+                                  "content": "浮层",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "fill": "$--muted-foreground",
+                                  "x": 535,
+                                  "y": 21
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "app-row-menu-open",
+                                  "ref": "icon-arrow-up-right",
+                                  "fill": "$--muted-foreground",
+                                  "name": "图标 / 打开",
+                                  "x": 716,
+                                  "y": 21
+                                }
+                              ],
+                              "x": 0,
+                              "y": 170,
+                              "fill": "$--surface",
+                              "cornerRadius": "$--radius-control",
+                              "stroke": "$--border",
+                              "strokeWidth": "$--border-width",
+                              "strokeAlignment": "inner"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "app-row-search",
+                              "name": "搜索框",
+                              "width": 756,
+                              "height": 61,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "app-row-search-tile",
+                                  "name": "app-row-search-tile",
+                                  "x": 12,
+                                  "y": 11,
+                                  "width": 42,
+                                  "height": 38,
+                                  "fill": "$--panel",
+                                  "cornerRadius": "$--radius-inset",
+                                  "stroke": "$--border",
+                                  "strokeWidth": "$--border-width",
+                                  "strokeAlignment": "inner"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "app-row-search-icon",
+                                  "ref": "icon-search",
+                                  "fill": "$--accent-foreground",
+                                  "name": "图标 / 搜索",
+                                  "x": 24,
+                                  "y": 21
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-search-name",
+                                  "name": "搜索框",
+                                  "content": "搜索框",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "650",
+                                  "fill": "$--foreground",
+                                  "x": 68,
+                                  "y": 9
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-search-descr",
+                                  "name": "空值与键盘焦点",
+                                  "content": "空值与键盘焦点",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "fill": "$--muted-foreground",
+                                  "x": 68,
+                                  "y": 32
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "app-row-search-group",
+                                  "name": "输入",
+                                  "content": "输入",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "fill": "$--muted-foreground",
+                                  "x": 535,
+                                  "y": 21
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "app-row-search-open",
+                                  "ref": "icon-arrow-up-right",
+                                  "fill": "$--muted-foreground",
+                                  "name": "图标 / 打开",
+                                  "x": 716,
+                                  "y": 21
+                                }
+                              ],
+                              "x": 0,
+                              "y": 241,
+                              "fill": "$--surface",
+                              "cornerRadius": "$--radius-control",
+                              "stroke": "$--border",
+                              "strokeWidth": "$--border-width",
+                              "strokeAlignment": "inner"
+                            }
+                          ],
+                          "x": 0,
+                          "y": 138
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "app-inspector",
+                      "name": "工作区 / 检查器",
+                      "width": 268,
+                      "height": "fill_container(496)",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "app-inspector-caption",
+                          "name": "组件详情",
+                          "content": "组件详情",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "550",
+                          "fill": "$--muted-foreground",
+                          "x": 16,
+                          "y": 17
+                        },
+                        {
+                          "type": "text",
+                          "id": "app-inspector-heading",
+                          "name": "侧栏导航",
+                          "content": "侧栏导航",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 22,
+                          "fontWeight": "650",
+                          "fill": "$--foreground",
+                          "x": 16,
+                          "y": 45
+                        },
+                        {
+                          "type": "text",
+                          "id": "app-inspector-desc",
+                          "name": "导航项共用一个母版。",
+                          "content": "导航项共用一个母版。",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$--muted-foreground",
+                          "x": 16,
+                          "y": 82
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "inspect-rule1",
+                          "name": "分隔线",
+                          "x": 16,
+                          "y": 118,
+                          "width": 236,
+                          "height": 1,
+                          "fill": "$--border"
+                        },
+                        {
+                          "type": "text",
+                          "id": "app-inspector-preview",
+                          "name": "选中态预览",
+                          "content": "选中态预览",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "fill": "$--foreground",
+                          "x": 16,
+                          "y": 135
+                        },
+                        {
+                          "type": "frame",
+                          "id": "app-inspector-stage",
+                          "name": "预览",
+                          "width": 236,
+                          "height": 118,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "app-inspector-example",
+                              "ref": "nav-item",
+                              "name": "导航 / 组件库",
+                              "width": 204,
+                              "x": 16,
+                              "y": 40,
+                              "variant": {
+                                "State": "Selected"
+                              },
+                              "descendants": {
+                                "nav-selected-label": {
+                                  "content": "组件库"
+                                },
+                                "nav-selected-glyph": {
+                                  "icon": "layout-grid",
+                                  "name": "图标 / 网格"
+                                }
+                              }
+                            }
+                          ],
+                          "x": 16,
+                          "y": 159,
+                          "fill": "$--panel",
+                          "cornerRadius": "$--radius-popover",
+                          "stroke": "$--border",
+                          "strokeWidth": "$--border-width",
+                          "strokeAlignment": "inner"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "inspect-rule2",
+                          "name": "分隔线",
+                          "x": 16,
+                          "y": 300,
+                          "width": 236,
+                          "height": 1,
+                          "fill": "$--border"
+                        },
+                        {
+                          "type": "text",
+                          "id": "inspect-radius-name",
+                          "name": "面板圆角",
+                          "content": "面板圆角",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$--muted-foreground",
+                          "x": 16,
+                          "y": 320
+                        },
+                        {
+                          "type": "text",
+                          "id": "inspect-radius-value",
+                          "name": "24 px",
+                          "content": "24 px",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "fill": "$--foreground",
+                          "x": 124,
+                          "y": 320
+                        },
+                        {
+                          "type": "text",
+                          "id": "inspect-row-name",
+                          "name": "导航项高度",
+                          "content": "导航项高度",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$--muted-foreground",
+                          "x": 16,
+                          "y": 352
+                        },
+                        {
+                          "type": "text",
+                          "id": "inspect-row-value",
+                          "name": "38 px",
+                          "content": "38 px",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "fill": "$--foreground",
+                          "x": 124,
+                          "y": 352
+                        },
+                        {
+                          "type": "text",
+                          "id": "inspect-density-name",
+                          "name": "间距基准",
+                          "content": "间距基准",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$--muted-foreground",
+                          "x": 16,
+                          "y": 384
+                        },
+                        {
+                          "type": "text",
+                          "id": "inspect-density-value",
+                          "name": "4 px",
+                          "content": "4 px",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "fill": "$--foreground",
+                          "x": 124,
+                          "y": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "inspect-rule3",
+                          "name": "分隔线",
+                          "x": 16,
+                          "y": 420,
+                          "width": 236,
+                          "height": 1,
+                          "fill": "$--border"
+                        },
+                        {
+                          "type": "ref",
+                          "id": "inspect-icon",
+                          "ref": "icon-layers",
+                          "fill": "$--accent-foreground",
+                          "name": "图标 / 图层",
+                          "x": 16,
+                          "y": 445
+                        },
+                        {
+                          "type": "text",
+                          "id": "inspect-linked",
+                          "name": "已关联至导航母版",
+                          "content": "已关联至导航母版",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "550",
+                          "fill": "$--accent-foreground",
+                          "x": 43,
+                          "y": 444
+                        }
+                      ],
+                      "fill": "$--surface",
+                      "cornerRadius": "$--radius-panel",
+                      "stroke": "$--border",
+                      "strokeWidth": "$--border-width",
+                      "strokeAlignment": "inner",
+                      "reusable": true,
+                      "effect": [
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "offset": {
+                            "x": 0,
+                            "y": "$--panel-shadow-contact-offset-y"
+                          },
+                          "blur": "$--panel-shadow-contact-blur",
+                          "color": "$--panel-shadow-contact"
+                        },
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "offset": {
+                            "x": 0,
+                            "y": "$--panel-shadow-offset-y"
+                          },
+                          "blur": "$--panel-shadow-blur",
+                          "color": "$--panel-shadow"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "x": 56,
+          "y": 143,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-panel",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner",
+          "reusable": true,
+          "clip": true,
+          "gap": 20,
+          "effect": [
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": "$--workspace-shadow-contact-offset-y"
+              },
+              "blur": "$--workspace-shadow-contact-blur",
+              "color": "$--workspace-shadow-contact"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": "$--workspace-shadow-offset-y"
+              },
+              "blur": "$--workspace-shadow-blur",
+              "color": "$--workspace-shadow"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "catalog-title",
+          "name": "组件与规则",
+          "content": "组件与规则",
+          "fontFamily": "$--font-sans",
+          "fontSize": 31,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 56,
+          "y": 795
+        },
+        {
+          "type": "text",
+          "id": "catalog-desc",
+          "name": "按角色选变量，按状态选组件。",
+          "content": "按角色选变量，按状态选组件。",
+          "fontFamily": "$--font-sans",
+          "fontSize": 15,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 248,
+          "y": 807
+        },
+        {
+          "type": "rectangle",
+          "id": "catalog-rule",
+          "name": "分隔线",
+          "x": 56,
+          "y": 858,
+          "width": 1328,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "text",
+          "id": "shape-title",
+          "name": "圆角与阴影",
+          "content": "圆角与阴影",
+          "fontFamily": "$--font-sans",
+          "fontSize": 22,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 56,
+          "y": 878
+        },
+        {
+          "type": "text",
+          "id": "control-title",
+          "name": "按钮与输入",
+          "content": "按钮与输入",
+          "fontFamily": "$--font-sans",
+          "fontSize": 22,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 512,
+          "y": 878
+        },
+        {
+          "type": "text",
+          "id": "dropdown-title",
+          "name": "下拉与图标",
+          "content": "下拉与图标",
+          "fontFamily": "$--font-sans",
+          "fontSize": 22,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 968,
+          "y": 878
+        },
+        {
+          "type": "rectangle",
+          "id": "radius-swatch-0",
+          "name": "内嵌圆角",
+          "x": 56,
+          "y": 932,
+          "width": 85,
+          "height": 61,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-inset",
+          "stroke": "$--control-border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "text",
+          "id": "radius-value-0",
+          "name": "6",
+          "content": "6",
+          "fontFamily": "$--font-mono",
+          "fontSize": 15,
+          "fontWeight": "600",
+          "fill": "$--accent-foreground",
+          "x": 70,
+          "y": 954
+        },
+        {
+          "type": "text",
+          "id": "radius-role-0",
+          "name": "内嵌 · 无阴影",
+          "content": "内嵌 · 无阴影",
+          "fontFamily": "$--font-sans",
+          "fontSize": 13,
+          "fontWeight": "550",
+          "fill": "$--muted-foreground",
+          "x": 56,
+          "y": 1004
+        },
+        {
+          "type": "rectangle",
+          "id": "radius-swatch-1",
+          "name": "控件圆角",
+          "x": 160,
+          "y": 932,
+          "width": 85,
+          "height": 61,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--control-border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "text",
+          "id": "radius-value-1",
+          "name": "10",
+          "content": "10",
+          "fontFamily": "$--font-mono",
+          "fontSize": 15,
+          "fontWeight": "600",
+          "fill": "$--accent-foreground",
+          "x": 174,
+          "y": 954
+        },
+        {
+          "type": "text",
+          "id": "radius-role-1",
+          "name": "控件 · 细描边",
+          "content": "控件 · 细描边",
+          "fontFamily": "$--font-sans",
+          "fontSize": 13,
+          "fontWeight": "550",
+          "fill": "$--muted-foreground",
+          "x": 160,
+          "y": 1004
+        },
+        {
+          "type": "rectangle",
+          "id": "radius-swatch-2",
+          "name": "浮层圆角",
+          "x": 264,
+          "y": 932,
+          "width": 85,
+          "height": 61,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-popover",
+          "stroke": "$--control-border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": "$--popover-shadow-contact-offset-y"
+              },
+              "blur": "$--popover-shadow-contact-blur",
+              "color": "$--popover-shadow-contact"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": "$--popover-shadow-offset-y"
+              },
+              "blur": "$--popover-shadow-blur",
+              "color": "$--popover-shadow"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "radius-value-2",
+          "name": "16",
+          "content": "16",
+          "fontFamily": "$--font-mono",
+          "fontSize": 15,
+          "fontWeight": "600",
+          "fill": "$--accent-foreground",
+          "x": 278,
+          "y": 954
+        },
+        {
+          "type": "text",
+          "id": "radius-role-2",
+          "name": "浮层 · 双层阴影",
+          "content": "浮层 · 双层阴影",
+          "fontFamily": "$--font-sans",
+          "fontSize": 13,
+          "fontWeight": "550",
+          "fill": "$--muted-foreground",
+          "x": 264,
+          "y": 1004
+        },
+        {
+          "type": "rectangle",
+          "id": "radius-swatch-3",
+          "name": "工作区圆角",
+          "x": 368,
+          "y": 932,
+          "width": 85,
+          "height": 61,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-panel",
+          "stroke": "$--control-border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": "$--panel-shadow-contact-offset-y"
+              },
+              "blur": "$--panel-shadow-contact-blur",
+              "color": "$--panel-shadow-contact"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": "$--panel-shadow-offset-y"
+              },
+              "blur": "$--panel-shadow-blur",
+              "color": "$--panel-shadow"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "radius-value-3",
+          "name": "24",
+          "content": "24",
+          "fontFamily": "$--font-mono",
+          "fontSize": 15,
+          "fontWeight": "600",
+          "fill": "$--accent-foreground",
+          "x": 382,
+          "y": 954
+        },
+        {
+          "type": "text",
+          "id": "radius-role-3",
+          "name": "面板 · 轻阴影",
+          "content": "面板 · 轻阴影",
+          "fontFamily": "$--font-sans",
+          "fontSize": 13,
+          "fontWeight": "550",
+          "fill": "$--muted-foreground",
+          "x": 368,
+          "y": 1004
+        },
+        {
+          "type": "rectangle",
+          "id": "shape-rule",
+          "name": "分隔线",
+          "x": 56,
+          "y": 1040,
+          "width": 404,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "text",
+          "id": "line-title",
+          "name": "分隔、边框与焦点",
+          "content": "分隔、边框与焦点",
+          "fontFamily": "$--font-sans",
+          "fontSize": 15,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 56,
+          "y": 1060
+        },
+        {
+          "type": "rectangle",
+          "id": "line-sample-divider",
+          "name": "分隔线样例",
+          "x": 57,
+          "y": 1112,
+          "width": 87,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "rectangle",
+          "id": "line-sample-control",
+          "name": "控件边框样例",
+          "x": 185,
+          "y": 1095,
+          "width": 85,
+          "height": 37,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--control-border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "rectangle",
+          "id": "line-sample-focus",
+          "name": "焦点边框样例",
+          "x": 313,
+          "y": 1095,
+          "width": 85,
+          "height": 37,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--ring",
+          "strokeWidth": "$--ring-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "text",
+          "id": "line-caption-divider",
+          "name": "分隔 1 px",
+          "content": "分隔 1 px",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 56,
+          "y": 1143
+        },
+        {
+          "type": "text",
+          "id": "line-caption-control",
+          "name": "边框 1 px",
+          "content": "边框 1 px",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 184,
+          "y": 1143
+        },
+        {
+          "type": "text",
+          "id": "line-caption-focus",
+          "name": "焦点 2 px",
+          "content": "焦点 2 px",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 312,
+          "y": 1143
+        },
+        {
+          "type": "variants",
+          "id": "button-primary",
+          "name": "按钮 / 主按钮",
+          "x": 512,
+          "y": 944,
+          "layout": "horizontal",
+          "gap": 14,
+          "width": "fit_content",
+          "height": "fit_content",
+          "reusable": {
+            "State": [
+              "Default",
+              "Hover",
+              "Pressed",
+              "Focus",
+              "Disabled"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "primary-default",
+              "name": "Default",
+              "width": "fit_content",
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "primary-default-label",
+                  "name": "继续",
+                  "content": "继续",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600",
+                  "fill": "$--primary-foreground"
+                }
+              ],
+              "fill": "$--primary",
+              "cornerRadius": "$--radius-control",
+              "reusable": {
+                "State": "Default"
+              },
+              "gap": "$--space-8",
+              "padding": [
+                0,
+                "$--space-16"
+              ],
+              "alignItems": "center",
+              "justifyContent": "center"
+            },
+            {
+              "type": "frame",
+              "id": "primary-hover",
+              "name": "Hover",
+              "width": "fit_content",
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "primary-hover-label",
+                  "name": "继续",
+                  "content": "继续",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600",
+                  "fill": "$--primary-foreground"
+                }
+              ],
+              "fill": "$--primary-hover",
+              "cornerRadius": "$--radius-control",
+              "reusable": {
+                "State": "Hover"
+              },
+              "gap": "$--space-8",
+              "padding": [
+                0,
+                "$--space-16"
+              ],
+              "alignItems": "center",
+              "justifyContent": "center"
+            },
+            {
+              "type": "frame",
+              "id": "primary-pressed",
+              "name": "Pressed",
+              "width": "fit_content",
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "primary-pressed-label",
+                  "name": "继续",
+                  "content": "继续",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600",
+                  "fill": "$--primary-foreground"
+                }
+              ],
+              "fill": "$--primary-pressed",
+              "cornerRadius": "$--radius-control",
+              "reusable": {
+                "State": "Pressed"
+              },
+              "gap": "$--space-8",
+              "padding": [
+                0,
+                "$--space-16"
+              ],
+              "alignItems": "center",
+              "justifyContent": "center"
+            },
+            {
+              "type": "frame",
+              "id": "primary-focus",
+              "name": "Focus",
+              "width": "fit_content",
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "primary-focus-label",
+                  "name": "继续",
+                  "content": "继续",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600",
+                  "fill": "$--primary-foreground"
+                }
+              ],
+              "fill": "$--primary",
+              "cornerRadius": "$--radius-control",
+              "reusable": {
+                "State": "Focus"
+              },
+              "gap": "$--space-8",
+              "padding": [
+                0,
+                "$--space-16"
+              ],
+              "alignItems": "center",
+              "justifyContent": "center",
+              "stroke": "$--ring",
+              "strokeWidth": "$--ring-width",
+              "strokeAlignment": "outer"
+            },
+            {
+              "type": "frame",
+              "id": "primary-disabled",
+              "name": "Disabled",
+              "width": "fit_content",
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "primary-disabled-label",
+                  "name": "继续",
+                  "content": "继续",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600",
+                  "fill": "$--disabled-foreground"
+                }
+              ],
+              "fill": "$--disabled-background",
+              "cornerRadius": "$--radius-control",
+              "reusable": {
+                "State": "Disabled"
+              },
+              "gap": "$--space-8",
+              "padding": [
+                0,
+                "$--space-16"
+              ],
+              "alignItems": "center",
+              "justifyContent": "center"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "button-state-0",
+          "name": "默认",
+          "content": "默认",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 512,
+          "y": 916
+        },
+        {
+          "type": "text",
+          "id": "button-state-1",
+          "name": "悬停",
+          "content": "悬停",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 586,
+          "y": 916
+        },
+        {
+          "type": "text",
+          "id": "button-state-2",
+          "name": "按下",
+          "content": "按下",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 660,
+          "y": 916
+        },
+        {
+          "type": "text",
+          "id": "button-state-3",
+          "name": "焦点",
+          "content": "焦点",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 734,
+          "y": 916
+        },
+        {
+          "type": "text",
+          "id": "button-state-4",
+          "name": "禁用",
+          "content": "禁用",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 808,
+          "y": 916
+        },
+        {
+          "type": "rectangle",
+          "id": "button-rule",
+          "name": "分隔线",
+          "x": 512,
+          "y": 1007,
+          "width": 404,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "text",
+          "id": "button-type-0",
+          "name": "次按钮",
+          "content": "次按钮",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 512,
+          "y": 1024
+        },
+        {
+          "type": "text",
+          "id": "button-type-1",
+          "name": "文字按钮",
+          "content": "文字按钮",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 637,
+          "y": 1024
+        },
+        {
+          "type": "text",
+          "id": "button-type-2",
+          "name": "图标按钮",
+          "content": "图标按钮",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 752,
+          "y": 1024
+        },
+        {
+          "type": "frame",
+          "id": "button-secondary",
+          "name": "按钮 / 次按钮",
+          "width": "fit_content",
+          "height": 40,
+          "layout": "horizontal",
+          "children": [
+            {
+              "type": "ref",
+              "id": "button-secondary-glyph",
+              "ref": "icon-list",
+              "fill": "$--foreground",
+              "name": "图标 / 列表"
+            },
+            {
+              "type": "text",
+              "id": "button-secondary-label",
+              "name": "排序",
+              "content": "排序",
+              "fontFamily": "$--font-sans",
+              "fontSize": 14,
+              "fontWeight": "600",
+              "fill": "$--foreground"
+            }
+          ],
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--control-border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner",
+          "gap": "$--space-8",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "padding": [
+            0,
+            "$--space-16"
+          ],
+          "reusable": true,
+          "x": 512,
+          "y": 1047
+        },
+        {
+          "type": "frame",
+          "id": "button-quiet",
+          "name": "按钮 / 文字按钮",
+          "width": "fit_content",
+          "height": 40,
+          "layout": "horizontal",
+          "children": [
+            {
+              "type": "text",
+              "id": "button-quiet-label",
+              "name": "查看",
+              "content": "查看",
+              "fontFamily": "$--font-sans",
+              "fontSize": 14,
+              "fontWeight": "600",
+              "fill": "$--foreground"
+            }
+          ],
+          "cornerRadius": "$--radius-control",
+          "gap": "$--space-8",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "padding": [
+            0,
+            "$--space-16"
+          ],
+          "reusable": true,
+          "x": 637,
+          "y": 1047
+        },
+        {
+          "type": "frame",
+          "id": "button-icon",
+          "name": "按钮 / 图标按钮",
+          "width": 40,
+          "height": 40,
+          "layout": "horizontal",
+          "children": [
+            {
+              "type": "ref",
+              "id": "button-icon-glyph",
+              "ref": "icon-ellipsis",
+              "fill": "$--foreground",
+              "name": "图标 / 更多"
+            }
+          ],
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--control-border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner",
+          "gap": "$--space-8",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "padding": 0,
+          "reusable": true,
+          "x": 752,
+          "y": 1047
+        },
+        {
+          "type": "rectangle",
+          "id": "input-rule",
+          "name": "分隔线",
+          "x": 512,
+          "y": 1114,
+          "width": 404,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "text",
+          "id": "field-rest-caption",
+          "name": "搜索 · 默认",
+          "content": "搜索 · 默认",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 512,
+          "y": 1133
+        },
+        {
+          "type": "text",
+          "id": "field-focus-caption",
+          "name": "搜索 · 焦点",
+          "content": "搜索 · 焦点",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 720,
+          "y": 1133
+        },
+        {
+          "type": "variants",
+          "id": "input-search",
+          "name": "输入 / 搜索",
+          "x": 512,
+          "y": 1162,
+          "layout": "horizontal",
+          "gap": 14,
+          "width": "fit_content",
+          "height": "fit_content",
+          "reusable": {
+            "State": [
+              "Rest",
+              "Focus"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "field-rest",
+              "name": "Rest",
+              "width": 194,
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "field-rest-glyph",
+                  "ref": "icon-search",
+                  "fill": "$--muted-foreground",
+                  "name": "图标 / 搜索"
+                },
+                {
+                  "type": "text",
+                  "id": "field-rest-label",
+                  "name": "搜索组件",
+                  "content": "搜索组件",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "500",
+                  "fill": "$--muted-foreground"
+                }
+              ],
+              "fill": "$--surface",
+              "cornerRadius": "$--radius-control",
+              "stroke": "$--control-border",
+              "strokeWidth": "$--border-width",
+              "strokeAlignment": "inner",
+              "padding": [
+                0,
+                "$--space-12"
+              ],
+              "alignItems": "center",
+              "gap": "$--space-8",
+              "reusable": {
+                "State": "Rest"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "field-focus",
+              "name": "Focus",
+              "width": 194,
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "field-focus-glyph",
+                  "ref": "icon-search",
+                  "fill": "$--muted-foreground",
+                  "name": "图标 / 搜索"
+                },
+                {
+                  "type": "text",
+                  "id": "field-focus-label",
+                  "name": "搜索组件",
+                  "content": "搜索组件",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "500",
+                  "fill": "$--muted-foreground"
+                },
+                {
+                  "type": "frame",
+                  "id": "field-focus-caret",
+                  "name": "输入光标",
+                  "width": 1,
+                  "height": 16,
+                  "layout": "none",
+                  "children": [],
+                  "fill": "$--ring"
+                }
+              ],
+              "fill": "$--surface",
+              "cornerRadius": "$--radius-control",
+              "stroke": "$--ring",
+              "strokeWidth": "$--ring-width",
+              "strokeAlignment": "inner",
+              "padding": [
+                0,
+                "$--space-12"
+              ],
+              "alignItems": "center",
+              "gap": "$--space-8",
+              "reusable": {
+                "State": "Focus"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "dropdown-caption-closed",
+          "name": "触发器 · 收起",
+          "content": "触发器 · 收起",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 968,
+          "y": 916
+        },
+        {
+          "type": "text",
+          "id": "dropdown-caption-open",
+          "name": "触发器 · 展开",
+          "content": "触发器 · 展开",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1143,
+          "y": 916
+        },
+        {
+          "type": "variants",
+          "id": "dropdown-trigger",
+          "name": "菜单 / 下拉触发器",
+          "x": 968,
+          "y": 944,
+          "layout": "horizontal",
+          "gap": 14,
+          "width": "fit_content",
+          "height": "fit_content",
+          "reusable": {
+            "State": [
+              "Closed",
+              "Open"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "trigger-closed",
+              "name": "Closed",
+              "width": 161,
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "trigger-closed-label",
+                  "name": "最近更新",
+                  "content": "最近更新",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "550",
+                  "fill": "$--foreground"
+                },
+                {
+                  "type": "ref",
+                  "id": "trigger-closed-arrow",
+                  "ref": "icon-chevron-down",
+                  "fill": "$--muted-foreground",
+                  "name": "图标 / 下拉",
+                  "flipY": false
+                }
+              ],
+              "fill": "$--surface",
+              "cornerRadius": "$--radius-control",
+              "stroke": "$--control-border",
+              "strokeWidth": "$--border-width",
+              "strokeAlignment": "inner",
+              "gap": "$--space-8",
+              "alignItems": "center",
+              "justifyContent": "space_between",
+              "padding": [
+                0,
+                "$--space-12"
+              ],
+              "reusable": {
+                "State": "Closed"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "trigger-open",
+              "name": "Open",
+              "width": 161,
+              "height": 40,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "trigger-open-label",
+                  "name": "最近更新",
+                  "content": "最近更新",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "550",
+                  "fill": "$--foreground"
+                },
+                {
+                  "type": "ref",
+                  "id": "trigger-open-arrow",
+                  "ref": "icon-chevron-down",
+                  "fill": "$--select-open-foreground",
+                  "name": "图标 / 下拉",
+                  "flipY": true
+                }
+              ],
+              "fill": "$--select-open-background",
+              "cornerRadius": "$--radius-control",
+              "stroke": "$--select-open-foreground",
+              "strokeWidth": "$--border-width",
+              "strokeAlignment": "inner",
+              "gap": "$--space-8",
+              "alignItems": "center",
+              "justifyContent": "space_between",
+              "padding": [
+                0,
+                "$--space-12"
+              ],
+              "reusable": {
+                "State": "Open"
+              }
+            }
+          ]
+        },
+        {
+          "type": "ref",
+          "id": "dropdown-menu-example",
+          "ref": "dropdown-menu",
+          "name": "菜单 / 排序示例",
+          "x": 1143,
+          "y": 999,
+          "descendants": {
+            "menu-list": {
+              "type": "frame",
+              "id": "menu-example-list",
+              "name": "菜单 / 选项列表",
+              "width": "fill_container",
+              "height": "fit_content(110)",
+              "layout": "vertical",
+              "gap": "$--space-4",
+              "slot": [
+                "dropdown-option",
+                "menu-divider",
+                "menu-heading"
+              ],
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "menu-example-recent",
+                  "name": "菜单项 / 最近更新",
+                  "ref": "dropdown-option",
+                  "variant": {
+                    "State": "Selected"
+                  },
+                  "descendants": {
+                    "option-recent-label": {
+                      "content": "最近更新"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "menu-example-name",
+                  "name": "菜单项 / 名称排序",
+                  "ref": "dropdown-option",
+                  "variant": {
+                    "State": "Hover"
+                  },
+                  "descendants": {
+                    "option-name-label": {
+                      "content": "名称排序"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "menu-example-category",
+                  "name": "菜单项 / 按类别",
+                  "ref": "dropdown-option",
+                  "variant": {
+                    "State": "Default"
+                  },
+                  "descendants": {
+                    "option-category-label": {
+                      "content": "按类别"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "dropdown-anatomy-title",
+          "name": "展开菜单",
+          "content": "展开菜单",
+          "fontFamily": "$--font-sans",
+          "fontSize": 14,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 968,
+          "y": 1002
+        },
+        {
+          "type": "text",
+          "id": "dropdown-anatomy-detail",
+          "name": "底色和对勾标记当前选项。菜单项用小圆角，外框用浮层圆角。",
+          "content": "底色和对勾标记当前选项。菜单项用小圆角，外框用浮层圆角。",
+          "fontFamily": "$--font-sans",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 968,
+          "y": 1029,
+          "width": 148,
+          "textGrowth": "fixed-width",
+          "lineHeight": 1.45
+        },
+        {
+          "type": "rectangle",
+          "id": "dropdown-rule",
+          "name": "分隔线",
+          "x": 968,
+          "y": 1145,
+          "width": 416,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "text",
+          "id": "icon-title",
+          "name": "Lucide 线性图标",
+          "content": "Lucide 线性图标",
+          "fontFamily": "$--font-sans",
+          "fontSize": 15,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 968,
+          "y": 1163
+        },
+        {
+          "type": "text",
+          "id": "icon-size",
+          "name": "18 px",
+          "content": "18 px",
+          "fontFamily": "$--font-mono",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1310,
+          "y": 1166
+        },
+        {
+          "type": "rectangle",
+          "id": "states-rule",
+          "name": "分隔线",
+          "x": 56,
+          "y": 1226,
+          "width": 860,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "text",
+          "id": "nav-title",
+          "name": "导航项状态",
+          "content": "导航项状态",
+          "fontFamily": "$--font-sans",
+          "fontSize": 16,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 56,
+          "y": 1244
+        },
+        {
+          "type": "variants",
+          "id": "nav-item",
+          "name": "导航 / 导航项",
+          "x": 56,
+          "y": 1288,
+          "layout": "horizontal",
+          "gap": 14,
+          "width": "fit_content",
+          "height": "fit_content",
+          "reusable": {
+            "State": [
+              "Rest",
+              "Hover",
+              "Selected"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "nav-rest",
+              "name": "Rest",
+              "width": 180,
+              "height": 38,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "nav-rest-glyph",
+                  "ref": "icon-layout-grid",
+                  "fill": "$--sidebar-muted-foreground",
+                  "name": "图标 / 网格"
+                },
+                {
+                  "type": "text",
+                  "id": "nav-rest-label",
+                  "name": "组件库",
+                  "content": "组件库",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "500",
+                  "fill": "$--sidebar-foreground"
+                }
+              ],
+              "cornerRadius": "$--radius-control",
+              "gap": "$--space-8",
+              "padding": [
+                0,
+                "$--space-12"
+              ],
+              "alignItems": "center",
+              "reusable": {
+                "State": "Rest"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "nav-hover",
+              "name": "Hover",
+              "width": 180,
+              "height": 38,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "nav-hover-glyph",
+                  "ref": "icon-layout-grid",
+                  "fill": "$--sidebar-muted-foreground",
+                  "name": "图标 / 网格"
+                },
+                {
+                  "type": "text",
+                  "id": "nav-hover-label",
+                  "name": "组件库",
+                  "content": "组件库",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "500",
+                  "fill": "$--sidebar-foreground"
+                }
+              ],
+              "fill": "$--sidebar-hover",
+              "cornerRadius": "$--radius-control",
+              "gap": "$--space-8",
+              "padding": [
+                0,
+                "$--space-12"
+              ],
+              "alignItems": "center",
+              "reusable": {
+                "State": "Hover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "nav-selected",
+              "name": "Selected",
+              "width": 180,
+              "height": 38,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "nav-selected-glyph",
+                  "ref": "icon-layout-grid",
+                  "fill": "$--sidebar-accent-foreground",
+                  "name": "图标 / 网格"
+                },
+                {
+                  "type": "text",
+                  "id": "nav-selected-label",
+                  "name": "组件库",
+                  "content": "组件库",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600",
+                  "fill": "$--sidebar-foreground"
+                }
+              ],
+              "fill": "$--sidebar-accent",
+              "cornerRadius": "$--radius-control",
+              "gap": "$--space-8",
+              "padding": [
+                0,
+                "$--space-12"
+              ],
+              "alignItems": "center",
+              "reusable": {
+                "State": "Selected"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "nav-caption-0",
+          "name": "默认",
+          "content": "默认",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 56,
+          "y": 1340
+        },
+        {
+          "type": "text",
+          "id": "nav-caption-1",
+          "name": "悬停",
+          "content": "悬停",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 250,
+          "y": 1340
+        },
+        {
+          "type": "text",
+          "id": "nav-caption-2",
+          "name": "选中",
+          "content": "选中",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 444,
+          "y": 1340
+        },
+        {
+          "type": "text",
+          "id": "nav-note",
+          "name": "侧栏由导航项、分组和底部操作组成。",
+          "content": "侧栏由导航项、分组和底部操作组成。",
+          "fontFamily": "$--font-sans",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 659,
+          "y": 1286,
+          "width": 251,
+          "textGrowth": "fixed-width",
+          "lineHeight": 1.45
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-0",
+          "name": "侧栏图标底板",
+          "x": 968,
+          "y": 1196,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-panel-left",
+          "name": "图标 / 侧栏",
+          "library": "lucide",
+          "icon": "panel-left",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 983,
+          "y": 1208,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-0",
+          "name": "侧栏",
+          "content": "侧栏",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 979,
+          "y": 1243
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-1",
+          "name": "网格图标底板",
+          "x": 1035,
+          "y": 1196,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-layout-grid",
+          "name": "图标 / 网格",
+          "library": "lucide",
+          "icon": "layout-grid",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1050,
+          "y": 1208,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-1",
+          "name": "网格",
+          "content": "网格",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1046,
+          "y": 1243
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-2",
+          "name": "图层图标底板",
+          "x": 1102,
+          "y": 1196,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-layers",
+          "name": "图标 / 图层",
+          "library": "lucide",
+          "icon": "layers",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1117,
+          "y": 1208,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-2",
+          "name": "图层",
+          "content": "图层",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1113,
+          "y": 1243
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-3",
+          "name": "搜索图标底板",
+          "x": 1169,
+          "y": 1196,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-search",
+          "name": "图标 / 搜索",
+          "library": "lucide",
+          "icon": "search",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1184,
+          "y": 1208,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-3",
+          "name": "搜索",
+          "content": "搜索",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1180,
+          "y": 1243
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-4",
+          "name": "下拉图标底板",
+          "x": 1236,
+          "y": 1196,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-chevron-down",
+          "name": "图标 / 下拉",
+          "library": "lucide",
+          "icon": "chevron-down",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1251,
+          "y": 1208,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-4",
+          "name": "下拉",
+          "content": "下拉",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1247,
+          "y": 1243
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-5",
+          "name": "新增图标底板",
+          "x": 1303,
+          "y": 1196,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-plus",
+          "name": "图标 / 新增",
+          "library": "lucide",
+          "icon": "plus",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1318,
+          "y": 1208,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-5",
+          "name": "新增",
+          "content": "新增",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1314,
+          "y": 1243
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-6",
+          "name": "更多图标底板",
+          "x": 968,
+          "y": 1274,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-ellipsis",
+          "name": "图标 / 更多",
+          "library": "lucide",
+          "icon": "ellipsis",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 983,
+          "y": 1286,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-6",
+          "name": "更多",
+          "content": "更多",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 979,
+          "y": 1321
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-7",
+          "name": "确认图标底板",
+          "x": 1035,
+          "y": 1274,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-check",
+          "name": "图标 / 确认",
+          "library": "lucide",
+          "icon": "check",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1050,
+          "y": 1286,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-7",
+          "name": "确认",
+          "content": "确认",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1046,
+          "y": 1321
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-8",
+          "name": "目录图标底板",
+          "x": 1102,
+          "y": 1274,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-folder-open",
+          "name": "图标 / 目录",
+          "library": "lucide",
+          "icon": "folder-open",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1117,
+          "y": 1286,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-8",
+          "name": "目录",
+          "content": "目录",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1113,
+          "y": 1321
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-9",
+          "name": "设置图标底板",
+          "x": 1169,
+          "y": 1274,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-settings-2",
+          "name": "图标 / 设置",
+          "library": "lucide",
+          "icon": "settings-2",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1184,
+          "y": 1286,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-9",
+          "name": "设置",
+          "content": "设置",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1180,
+          "y": 1321
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-10",
+          "name": "打开图标底板",
+          "x": 1236,
+          "y": 1274,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-arrow-up-right",
+          "name": "图标 / 打开",
+          "library": "lucide",
+          "icon": "arrow-up-right",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1251,
+          "y": 1286,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-10",
+          "name": "打开",
+          "content": "打开",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1247,
+          "y": 1321
+        },
+        {
+          "type": "rectangle",
+          "id": "icon-tile-11",
+          "name": "列表图标底板",
+          "x": 1303,
+          "y": 1274,
+          "width": 48,
+          "height": 42,
+          "fill": "$--surface",
+          "cornerRadius": "$--radius-control",
+          "stroke": "$--border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner"
+        },
+        {
+          "type": "icon",
+          "id": "icon-list",
+          "name": "图标 / 列表",
+          "library": "lucide",
+          "icon": "list",
+          "width": 18,
+          "height": 18,
+          "fill": "$--foreground",
+          "x": 1318,
+          "y": 1286,
+          "reusable": true
+        },
+        {
+          "type": "text",
+          "id": "icon-caption-11",
+          "name": "列表",
+          "content": "列表",
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 1314,
+          "y": 1321
+        },
+        {
+          "type": "rectangle",
+          "id": "motion-rule",
+          "name": "分隔线",
+          "x": 56,
+          "y": 1395,
+          "width": 1328,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "text",
+          "id": "motion-title",
+          "name": "交互动效",
+          "content": "交互动效",
+          "x": 56,
+          "y": 1414,
+          "fontFamily": "$--font-sans",
+          "fontSize": 20,
+          "fontWeight": "500",
+          "fill": "$--foreground"
+        },
+        {
+          "type": "text",
+          "id": "motion-access",
+          "name": "可在同目录的动效预览中试用。",
+          "content": "可在同目录的动效预览中试用。",
+          "x": 160,
+          "y": 1419,
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "fill": "$--muted-foreground"
+        },
+        {
+          "type": "text",
+          "id": "motion-trigger-title",
+          "name": "菜单开合",
+          "content": "菜单开合",
+          "x": 56,
+          "y": 1456,
+          "fontFamily": "$--font-sans",
+          "fontSize": 14,
+          "fontWeight": "600",
+          "fill": "$--foreground"
+        },
+        {
+          "type": "text",
+          "id": "motion-trigger-value",
+          "name": "展开 160 ms / 收起 120 ms · 淡入淡出与 4 px 位移",
+          "content": "展开 160 ms / 收起 120 ms · 淡入淡出与 4 px 位移",
+          "x": 56,
+          "y": 1479,
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "fill": "$--muted-foreground"
+        },
+        {
+          "type": "text",
+          "id": "motion-button-title",
+          "name": "按钮反馈",
+          "content": "按钮反馈",
+          "x": 512,
+          "y": 1456,
+          "fontFamily": "$--font-sans",
+          "fontSize": 14,
+          "fontWeight": "600",
+          "fill": "$--foreground"
+        },
+        {
+          "type": "text",
+          "id": "motion-button-value",
+          "name": "悬停 120 ms / 按下 100 ms · 底色与轻微位移",
+          "content": "悬停 120 ms / 按下 100 ms · 底色与轻微位移",
+          "x": 512,
+          "y": 1479,
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "fill": "$--muted-foreground"
+        },
+        {
+          "type": "text",
+          "id": "motion-sidebar-title",
+          "name": "导航选中",
+          "content": "导航选中",
+          "x": 968,
+          "y": 1456,
+          "fontFamily": "$--font-sans",
+          "fontSize": 14,
+          "fontWeight": "600",
+          "fill": "$--foreground"
+        },
+        {
+          "type": "text",
+          "id": "motion-sidebar-value",
+          "name": "140 ms · 选中底色过渡，键盘焦点即时显示",
+          "content": "140 ms · 选中底色过渡，键盘焦点即时显示",
+          "x": 968,
+          "y": 1479,
+          "fontFamily": "$--font-sans",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "fill": "$--muted-foreground"
+        },
+        {
+          "type": "rectangle",
+          "id": "footer-rule",
+          "name": "分隔线",
+          "x": 56,
+          "y": 1529,
+          "width": 1328,
+          "height": 1,
+          "fill": "$--border"
+        },
+        {
+          "type": "text",
+          "id": "footer-title",
+          "name": "复用方法",
+          "content": "复用方法",
+          "fontFamily": "$--font-sans",
+          "fontSize": 14,
+          "fontWeight": "650",
+          "fill": "$--foreground",
+          "x": 56,
+          "y": 1551
+        },
+        {
+          "type": "text",
+          "id": "footer-instructions",
+          "name": "以工作区模板起稿。页面用组件实例，文案与图标按场景覆盖。统一样式从母版和主题变量修改。",
+          "content": "以工作区模板起稿。页面用组件实例，文案与图标按场景覆盖。统一样式从母版和主题变量修改。",
+          "fontFamily": "$--font-sans",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "fill": "$--muted-foreground",
+          "x": 148,
+          "y": 1551
+        }
+      ],
+      "x": 0,
+      "y": 0,
+      "fill": "$--background",
+      "clip": true,
+      "theme": {
+        "Mode": "Light"
+      }
+    },
+    {
+      "type": "frame",
+      "id": "menu-components",
+      "name": "菜单组件母版",
+      "width": 208,
+      "height": 286,
+      "layout": "none",
+      "x": 1480,
+      "y": 0,
+      "children": [
+        {
+          "type": "frame",
+          "id": "dropdown-menu",
+          "name": "菜单 / 容器",
+          "width": 208,
+          "height": "fit_content(126)",
+          "layout": "vertical",
+          "fill": "$--popover",
+          "cornerRadius": "$--radius-popover",
+          "stroke": "$--popover-border",
+          "strokeWidth": "$--border-width",
+          "strokeAlignment": "inner",
+          "padding": "$--space-8",
+          "reusable": true,
+          "effect": [
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": "$--popover-shadow-contact-offset-y"
+              },
+              "blur": "$--popover-shadow-contact-blur",
+              "color": "$--popover-shadow-contact"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": "$--popover-shadow-offset-y"
+              },
+              "blur": "$--popover-shadow-blur",
+              "color": "$--popover-shadow"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "children": [
+            {
+              "type": "frame",
+              "id": "menu-list",
+              "name": "菜单 / 选项列表",
+              "width": "fill_container",
+              "height": "fit_content(110)",
+              "layout": "vertical",
+              "gap": "$--space-4",
+              "slot": [
+                "dropdown-option",
+                "menu-divider",
+                "menu-heading"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "variants",
+          "id": "dropdown-option",
+          "name": "菜单 / 选项",
+          "reusable": {
+            "State": [
+              "Default",
+              "Hover",
+              "Selected"
+            ]
+          },
+          "layout": "vertical",
+          "width": 192,
+          "gap": "$--space-4",
+          "x": 0,
+          "y": 132,
+          "children": [
+            {
+              "type": "frame",
+              "id": "option-category",
+              "name": "Default",
+              "width": "fill_container(192)",
+              "height": 34,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "option-category-label",
+                  "name": "选项文字",
+                  "content": "选项",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "500",
+                  "fill": "$--popover-foreground"
+                }
+              ],
+              "cornerRadius": "$--radius-inset",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "padding": [
+                0,
+                "$--space-8"
+              ],
+              "reusable": {
+                "State": "Default"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "option-name",
+              "name": "Hover",
+              "width": "fill_container(192)",
+              "height": 34,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "option-name-label",
+                  "name": "选项文字",
+                  "content": "选项",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "500",
+                  "fill": "$--popover-foreground"
+                }
+              ],
+              "fill": "$--popover-hover",
+              "cornerRadius": "$--radius-inset",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "padding": [
+                0,
+                "$--space-8"
+              ],
+              "reusable": {
+                "State": "Hover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "option-recent",
+              "name": "Selected",
+              "width": "fill_container(192)",
+              "height": 34,
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "option-recent-label",
+                  "name": "选项文字",
+                  "content": "选项",
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600",
+                  "fill": "$--popover-accent-foreground"
+                },
+                {
+                  "type": "ref",
+                  "id": "option-recent-status",
+                  "ref": "icon-check",
+                  "fill": "$--popover-accent-foreground",
+                  "name": "图标 / 确认"
+                }
+              ],
+              "fill": "$--popover-accent",
+              "cornerRadius": "$--radius-inset",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "padding": [
+                0,
+                "$--space-8"
+              ],
+              "reusable": {
+                "State": "Selected"
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "menu-divider",
+          "name": "菜单 / 分隔线",
+          "reusable": true,
+          "x": 0,
+          "y": 248,
+          "width": "fill_container(192)",
+          "layout": "vertical",
+          "padding": [
+            "$--space-4",
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "menu-divider-line",
+              "name": "分隔线",
+              "width": "fill_container",
+              "height": 1,
+              "layout": "horizontal",
+              "children": [],
+              "fill": "$--popover-border"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "menu-heading",
+          "name": "菜单 / 分组标题",
+          "reusable": true,
+          "x": 0,
+          "y": 264,
+          "width": "fill_container(192)",
+          "height": 22,
+          "layout": "horizontal",
+          "padding": [
+            0,
+            "$--space-8"
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "menu-heading-label",
+              "name": "分组文字",
+              "content": "分组标题",
+              "fontFamily": "$--font-sans",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "fill": "$--popover-muted-foreground"
+            }
+          ]
+        }
+      ],
+      "enabled": false
+    }
+  ]
+}

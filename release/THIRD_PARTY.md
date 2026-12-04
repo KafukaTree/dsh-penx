@@ -1,0 +1,5 @@
+# Third-party software and services
+
+The PenX source grant applies to the first-party files in this distribution. It does not grant rights to DeepSeek Harness, Pencil, the `app.pen.dev` editor, Chrome, or their logos. They are installed or loaded separately. The editor's binaries, original fonts, templates and components are not included.
+
+The npm release includes the locked production distributions under `node_modules/` so installation from the archive does not need a registry or package cache. Those distributions retain their own license and notice files. Direct runtime dependencies are the Model Context Protocol TypeScript SDK, Ajv and parse5 (MIT), Playwright Core (Apache-2.0), and Lucide Static (ISC, with inherited Feather icons under MIT). Playwright Core supplies browser-control code, not an installed browser. DSH provides the host and its client libraries. The source distribution uses its lockfiles to fetch these dependencies and separate build and test inputs, including TypeScript (Apache-2.0), esbuild and PNG.js (MIT).

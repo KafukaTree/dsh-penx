@@ -1,0 +1,91 @@
+{
+  "name": "dsh-penx",
+  "version": "0.4.50",
+  "private": false,
+  "description": "DSH 插件：在本机 .pen 文件上打开 PenX 实时画布，所选对象与版本由 penx_bridge 统一提供给智能体",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "penx",
+    "pen.dev",
+    "design"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./runtime": "./lib/runtime.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-penx": "./scripts/penx-launcher.mjs"
+  },
+  "files": [
+    "lib",
+    "runtime",
+    "cordis.patch.yml",
+    "icon.png",
+    "icon.svg",
+    "locale/*.json",
+    "THIRD_PARTY.md",
+    "scripts/penx-launcher.mjs",
+    "scripts/runtime-paths.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web",
+      "external": [
+        "@deepseek-ai/dsh-client-ui-primitives/client"
+      ]
+    }
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.2.3-alpha.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ajv": "8.20.0",
+    "lucide-static": "1.77.0",
+    "parse5": "8.0.1",
+    "playwright-core": "1.65.1"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run verify && npm run build && node ../live-probe/client_chip_test.mjs",
+    "test:conformance": "node scripts/conformance-test.mjs",
+    "test:unit": "node scripts/unit-test.mjs",
+    "test:measure": "node scripts/measure-test.mjs",
+    "test:local": "node scripts/local-test.mjs",
+    "verify": "npm run typecheck && npm run test:conformance && npm run test:unit",
+    "verify:release": "npm run verify && npm run test:local && node scripts/package-test.mjs --release",
+    "pack:release": "node scripts/pack-release.mjs",
+    "test:package": "node scripts/package-test.mjs",
+    "prepack": "node scripts/prepack.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pngjs": "6.0.5",
+    "@types/react": "^19.3.2",
+    "esbuild": "^0.28.2",
+    "pngjs": "7.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5.9.3",
+    "vue": "3.5.46"
+  }
+}
