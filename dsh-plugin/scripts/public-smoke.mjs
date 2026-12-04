@@ -14,7 +14,7 @@ import { npmCli } from './stage-dependencies.mjs'
 if (process.argv.length !== 3) throw new Error('usage: node dsh-plugin/scripts/public-smoke.mjs <dsh-penx.tgz>')
 const archive = await realpath(resolve(process.argv[2]))
 assert.match(archive, /\.tgz$/u)
-const scratch = await mkdtemp(join(realpathSync.native(tmpdir()), 'penx-public-smoke-'))
+const scratch = await mkdtemp(join(realpathSync.native(process.env.RUNNER_TEMP || tmpdir()), 'penx-public-smoke-'))
 const cwd = join(scratch, 'Clean install with spaces')
 const home = join(scratch, 'home')
 const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => /^(PATH|COMSPEC|SYSTEMROOT|WINDIR|SYSTEMDRIVE|PATHEXT|LANG|LC_ALL|TMP|TEMP|TMPDIR|PROGRAMFILES(?:\(X86\))?|PROGRAMW6432)$/iu.test(key)))
@@ -27,9 +27,9 @@ Object.assign(env, {
 })
 
 const exec = promisify(execFile)
-async function run(command, args) {
+async function run(command, args, timeout = 90_000) {
   try {
-    return (await exec(command, args, { cwd, env, timeout: 90_000, maxBuffer: 2 ** 20, windowsHide: true })).stdout.trim()
+    return (await exec(command, args, { cwd, env, timeout, maxBuffer: 2 ** 20, windowsHide: true })).stdout.trim()
   } catch (error) {
     throw new Error(`${command} exited unsuccessfully\n${error.stdout ?? ''}${error.stderr ?? ''}`, { cause: error })
   }
@@ -50,12 +50,14 @@ try {
   await Promise.all([mkdir(cwd), mkdir(home)])
   await Promise.all([writeFile(join(cwd, 'package.json'), '{"private":true}\n'), copyFile(archive, join(cwd, 'release.tgz'))])
   // No npm config, cache, lifecycle hook, or dependency fetch from the user's machine.
-  const npm = (...args) => run(process.execPath, [npmCli(), ...args])
-  await npm('install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', './release.tgz')
+  const npm = npmCli()
+  // A cold install writes over 10,000 files, which can take several minutes on Windows.
+  await run(process.execPath, [npm, 'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', './release.tgz'], 8 * 60_000)
+  console.log('Cold offline npm install completed')
   const installed = join(cwd, 'node_modules', 'dsh-penx')
   const launcher = join(installed, 'scripts', 'penx-launcher.mjs')
   const cli = (...args) => run(process.execPath, [launcher, ...args])
-  assert.match(await npm('exec', '--offline', '--no', '--', 'dsh-penx', '--help'), /import-page-state/u)
+  assert.match(await run(process.execPath, [npm, 'exec', '--offline', '--no', '--', 'dsh-penx', '--help']), /import-page-state/u)
   assert.equal(realpathSync.native(await cli('runtime-path')), realpathSync.native(join(installed, 'runtime')))
 
   const { chromium } = createRequire(launcher)('playwright-core')

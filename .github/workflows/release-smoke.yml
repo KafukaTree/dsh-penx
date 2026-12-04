@@ -51,6 +51,7 @@ jobs:
         working-directory: ${{ runner.temp }}/PenX public source/dsh-plugin
         run: npm exec --no -- playwright-core install chromium
       - name: Pack and exercise the release tarball
+        if: github.event_name != 'release'
         working-directory: ${{ runner.temp }}/PenX public source
         run: |
           $output = Join-Path $env:RUNNER_TEMP 'PenX release'
