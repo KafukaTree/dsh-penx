@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        shell: pwsh
+        shell: ${{ matrix.os == 'windows-latest' && 'powershell' || 'pwsh' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +33,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.22.0'
+      - name: Verify the Windows PowerShell filesystem module
+        if: runner.os == 'Windows'
+        run: |
+          $nativeModules = Join-Path $PSHOME 'Modules'
+          $path = (Get-Command Get-Acl -ErrorAction Stop).Module.Path
+          if (!$path.StartsWith($nativeModules, [StringComparison]::OrdinalIgnoreCase)) { throw "Unexpected Get-Acl module path: $path" }
+          Get-Acl -LiteralPath ([Environment]::GetFolderPath('LocalApplicationData')) -ErrorAction Stop | Out-Null
+          Write-Host "Windows PowerShell $($PSVersionTable.PSVersion) filesystem access verified"
       - name: Validate the public source allowlist
         run: node release/pack-source.mjs (Join-Path $env:RUNNER_TEMP 'PenX public source')
       - name: Install locked build inputs
