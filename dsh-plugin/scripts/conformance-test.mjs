@@ -34,7 +34,7 @@ function assertIcon(relative) {
 
 // Manifest: bundle, exports, engines, no install scripts.
 assert.equal(manifest.name, 'dsh-penx')
-assert.match(manifest.version, /^\d+\.\d+\.\d+$/u)
+assert.match(manifest.version, /^\d+\.\d+\.\d+(?:-windows\.[1-9]\d*)?$/u)
 assert.equal(manifest.dsh?.bundle?.patch, './cordis.patch.yml')
 assert.ok(existsSync(join(root, manifest.dsh.bundle.patch)), 'bundle patch does not exist')
 for (const entry of ['.', './client', './runtime', './locale/*.json', './icon', './package.json']) {

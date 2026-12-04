@@ -79,7 +79,7 @@ for (const { from } of copies) {
 const manifest = JSON.parse(dataByName.get('dsh-plugin/package.json'))
 const lock = JSON.parse(dataByName.get('dsh-plugin/package-lock.json'))
 assert.equal(manifest.name, 'dsh-penx')
-assert.match(manifest.version, /^\d+\.\d+\.\d+$/u)
+assert.match(manifest.version, /^\d+\.\d+\.\d+(?:-windows\.[1-9]\d*)?$/u)
 assert.equal(lock.lockfileVersion, 3)
 assert.equal(lock.name, manifest.name)
 assert.equal(lock.version, manifest.version)

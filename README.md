@@ -2,9 +2,9 @@
 
 PenX adds a local `.pen` design workspace to DeepSeek Harness (DSH). Its command-line and MCP tools can inspect and edit saved boards, import webpages as editable layers, and export part of a board as HTML/CSS, SVG, or components. The same npm package contains the DSH plugin and the standalone `dsh-penx` command.
 
-From GitHub Releases, download the tested `dsh-penx-0.4.50.tgz` attachment. Add the local file through the DSH Plugin Manager, or give it the direct URL to that `.tgz` attachment. The GitHub-generated source ZIP is for maintainers, not the plugin installer.
+From GitHub Releases, download the tested `dsh-penx-0.4.51-windows.1.tgz` attachment. Add the local file through the DSH Plugin Manager, or give it the direct URL to that `.tgz` attachment. The GitHub-generated source ZIP is for maintainers, not the plugin installer.
 
-For the standalone CLI, use `npm install -g --offline ./dsh-penx-0.4.50.tgz` from the folder containing the download, or `npm install -g` followed by the direct `.tgz` URL. Once that exact version is published on npm, `npm install -g dsh-penx@0.4.50` is another option. Use `dsh-penx --help` to list commands. The CLI and anonymous webpage import do not need DSH, a Pencil installation, or a Pencil account. The live editor uses the service at `app.pen.dev` and has its own availability and sign-in requirements. See the [npm package guide](dsh-plugin/scripts/README.npm.md) for more examples.
+For the standalone CLI, use `npm install -g dsh-penx@0.4.51-windows.1` or run `npm install -g --offline ./dsh-penx-0.4.51-windows.1.tgz` from the download directory. Use `dsh-penx --help` to list commands. The CLI can import anonymous webpages with a local browser. The live editor uses the service at `app.pen.dev` and has its own availability and sign-in requirements. [npm package guide](dsh-plugin/scripts/README.npm.md)
 
 For a guided Windows install and an example import, see the [Windows 安装指南](release/windows-install.zh-CN.md) and [synthetic page capture](fixtures/import-demo.penx-capture.json).
 
@@ -21,8 +21,8 @@ npm --prefix dsh-plugin run pack:release -- "$PWD/dist"
 `pack:release` prints the absolute output path. Use the exact tarball it reports for the following commands. Install the matching test browser with `npm exec --no -- playwright-core install chromium` from `dsh-plugin` (use `install --with-deps chromium` on Ubuntu when system libraries are missing). Alternatively, set `PENX_CHROME_PATH` to the full path of an installed executable.
 
 ```sh
-node dsh-plugin/scripts/package-test.mjs --archive-only ./dist/dsh-penx-0.4.50.tgz
-node dsh-plugin/scripts/public-smoke.mjs ./dist/dsh-penx-0.4.50.tgz
+node dsh-plugin/scripts/package-test.mjs --archive-only ./dist/dsh-penx-0.4.51-windows.1.tgz
+node dsh-plugin/scripts/public-smoke.mjs ./dist/dsh-penx-0.4.51-windows.1.tgz
 ```
 
 The smoke test installs that tarball offline into an empty project using an isolated npm cache, loads the installed CLI, imports a loopback page with the first-party converter, and edits the imported text in the saved `.pen`. It does not use a live DSH profile, a downloaded editor, or a user’s browser profile.
@@ -30,7 +30,7 @@ The smoke test installs that tarball offline into an empty project using an isol
 For a maintainer publishing to npm, publish **the same tarball that passed** both checks. Run this only after verifying the contents and version.
 
 ```sh
-npm publish ./dist/dsh-penx-0.4.50.tgz
+npm publish --tag windows ./dist/dsh-penx-0.4.51-windows.1.tgz
 ```
 
 Do not run `npm publish` from `dsh-plugin`. The release packer assembles the runtime, the compiled plugin and its redistributable dependencies. Source-only files are not the release package.

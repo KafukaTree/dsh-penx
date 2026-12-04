@@ -4,7 +4,7 @@ PenX adds a local `.pen` design workspace to DeepSeek Harness (DSH). Its command
 
 From GitHub Releases, download the tested `dsh-penx-VERSION.tgz` attachment. Add the local file through the DSH Plugin Manager, or give it the direct URL to that `.tgz` attachment. The GitHub-generated source ZIP is for maintainers, not the plugin installer.
 
-For the standalone CLI, use `npm install -g --offline ./dsh-penx-VERSION.tgz` from the folder containing the download, or `npm install -g` followed by the direct `.tgz` URL. Once that exact version is published on npm, `npm install -g dsh-penx@VERSION` is another option. Use `dsh-penx --help` to list commands. The CLI and anonymous webpage import do not need DSH, a Pencil installation, or a Pencil account. The live editor uses the service at `app.pen.dev` and has its own availability and sign-in requirements. See the [npm package guide](dsh-plugin/scripts/README.npm.md) for more examples.
+For the standalone CLI, use `npm install -g dsh-penx@VERSION` or run `npm install -g --offline ./dsh-penx-VERSION.tgz` from the download directory. Use `dsh-penx --help` to list commands. The CLI can import anonymous webpages with a local browser. The live editor uses the service at `app.pen.dev` and has its own availability and sign-in requirements. [npm package guide](dsh-plugin/scripts/README.npm.md)
 
 For a guided Windows install and an example import, see the [Windows 安装指南](release/windows-install.zh-CN.md) and [synthetic page capture](fixtures/import-demo.penx-capture.json).
 
@@ -30,7 +30,7 @@ The smoke test installs that tarball offline into an empty project using an isol
 For a maintainer publishing to npm, publish **the same tarball that passed** both checks. Run this only after verifying the contents and version.
 
 ```sh
-npm publish ./dist/dsh-penx-VERSION.tgz
+npm publish --tag windows ./dist/dsh-penx-VERSION.tgz
 ```
 
 Do not run `npm publish` from `dsh-plugin`. The release packer assembles the runtime, the compiled plugin and its redistributable dependencies. Source-only files are not the release package.
