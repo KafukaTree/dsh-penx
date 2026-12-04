@@ -44,7 +44,8 @@ $trustedAncestors = $trusted + @('S-1-5-80-956008885-3418522649-1831038044-18532
 $local = [Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
 if (-not $local -or $local -notmatch '^[A-Za-z]:\\') { throw 'Local AppData must be on a local Windows drive.' }
 for ($ancestor = Get-Item -LiteralPath $local -Force; $null -ne $ancestor; $ancestor = $ancestor.Parent) {
-  if (-not $ancestor.PSIsContainer -or ($ancestor.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+  # DirectoryInfo.Parent has filesystem attributes but no provider-added PSIsContainer property.
+  if (-not ($ancestor.Attributes -band [IO.FileAttributes]::Directory) -or ($ancestor.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
     throw 'Local AppData must not traverse Windows reparse points.'
   }
   $parentAcl = Get-Acl -LiteralPath $ancestor.FullName

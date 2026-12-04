@@ -27,7 +27,8 @@ export function runWindowsPowerShell(script: string, options: { timeout: number;
   const root = windowsAbsolutePath(process.env.SystemRoot ?? '')
   if (!root || !/^[a-z]:\\/i.test(root)) throw new Error('Windows SystemRoot is unavailable.')
   const executable = win32.join(root, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
-  const command = "$ErrorActionPreference = 'Stop'\n[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)\n" + script
+  // This system executable needs its own cmdlets even if the caller runs PowerShell 7.
+  const command = "$ErrorActionPreference = 'Stop'\n$env:PSModulePath = [IO.Path]::Combine($PSHOME, 'Modules')\n[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n" + script
   return runFile(executable, ['-NoLogo', '-NoProfile', '-NonInteractive', '-STA', '-EncodedCommand', Buffer.from(command, 'utf16le').toString('base64')], {
     timeout, signal, windowsHide: true, env: { ...process.env, PENX_NATIVE_PATH: folder },
   })

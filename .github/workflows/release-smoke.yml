@@ -82,14 +82,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
         run: |
-          $version = node -p 'require("./dsh-plugin/package.json").version'
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = (Get-Content -Raw -Encoding UTF8 -LiteralPath 'dsh-plugin/package.json' | ConvertFrom-Json).version
           if ($env:RELEASE_TAG -notin @($version, "v$version")) { throw 'Release tag does not match source version' }
           $output = Join-Path $env:RUNNER_TEMP 'PenX published release'
           New-Item -ItemType Directory -Path $output | Out-Null
           gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --pattern "dsh-penx-$version.tgz" --dir "$output"
       - name: Exercise the published install attachment
         if: github.event_name == 'release' || inputs.release_tag != ''
+        shell: pwsh
         working-directory: ${{ runner.temp }}/PenX public source
         run: |
           $output = Join-Path $env:RUNNER_TEMP 'PenX published release'

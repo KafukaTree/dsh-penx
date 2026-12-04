@@ -1,6 +1,6 @@
 {
   "name": "dsh-penx",
-  "version": "0.4.50",
+  "version": "0.4.51-windows.1",
   "private": false,
   "description": "DSH 插件：在本机 .pen 文件上打开 PenX 实时画布，所选对象与版本由 penx_bridge 统一提供给智能体",
   "license": "MIT",
